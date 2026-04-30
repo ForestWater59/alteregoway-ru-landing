@@ -3,27 +3,55 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Похудение для женщин в Альметьевске и онлайн — AlterEgo Way</title>
-<meta name="description" content="Помогаем женщинам похудеть без жестких диет через джампинг-фитнес, кундалини-йогу и работу с психикой. Оффлайн в Альметьевске и онлайн-поддержка."/>
+<title>Похудение в Альметьевске и онлайн · Джампинг, мягкие тренировки, кундалини-йога — AlterEgo Way</title>
+<meta name="description" content="10 лет опыта. Джампинг офлайн в Альметьевске (новая группа в ТЦ Шиша, InFitness). Мягкие тренировки и кундалини-йога — онлайн и офлайн. Без жёстких диет."/>
+<meta name="keywords" content="похудение Альметьевск, мягкие тренировки онлайн, кундалини-йога Альметьевск, джампинг ТЦ Шиша, женский фитнес, онлайн фитнес"/>
+<meta name="author" content="ИП Павлова Е. Е."/>
+
+<!-- Open Graph / Telegram + social previews -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://alteregoway.ru/"/>
+<meta property="og:title" content="AlterEgo Way · Похудение для женщин в Альметьевске и онлайн"/>
+<meta property="og:description" content="10 лет опыта. Джампинг, мягкие тренировки, кундалини-йога. Офлайн в ТЦ Шиша · онлайн для всей России. Без жёстких диет."/>
+<meta property="og:image" content="https://alteregoway.ru/uploads/photo_2026-04-25_16-02-21.jpg"/>
+<meta property="og:locale" content="ru_RU"/>
+<meta property="og:site_name" content="AlterEgo Way"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="AlterEgo Way · Похудение для женщин в Альметьевске и онлайн"/>
+<meta name="twitter:description" content="10 лет опыта. Джампинг, мягкие тренировки, кундалини-йога."/>
+<meta name="twitter:image" content="https://alteregoway.ru/uploads/photo_2026-04-25_16-02-21.jpg"/>
+
+<link rel="canonical" href="https://alteregoway.ru/"/>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     background: #F7F5F2;
-    color: #2A2220;
+    color: #231F1A;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern', 'liga', 'pnum';
   }
   img { max-width: 100%; }
-  button { transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s; }
-  button:hover { opacity: 0.88; transform: translateY(-1px); }
-  button:active { transform: translateY(0); }
-  a { transition: opacity 0.2s; }
+  button { transition: opacity 0.25s cubic-bezier(0.16,1,0.3,1), transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s; font-family: inherit; }
+  button:hover { opacity: 0.92; }
+  button:active { transform: translateY(1px); }
+  a { transition: opacity 0.2s; color: inherit; }
+
+  /* Selection — premium warm tone */
+  ::selection { background: rgba(185,127,109,0.25); }
+
+  /* Scrollbar — minimal */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #F7F5F2; }
+  ::-webkit-scrollbar-thumb { background: rgba(35,31,26,0.2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(35,31,26,0.35); }
 
   /* Nav link hover */
   nav button:hover { opacity: 1 !important; }
@@ -31,9 +59,20 @@
   /* FAQ button hover reset */
   .faq-btn:hover { transform: none !important; opacity: 1 !important; }
 
+  /* Section labels — uppercase tracking-wide */
+  .section-label { letter-spacing: 0.16em !important; text-transform: uppercase; }
+
+  /* Editorial italic pull */
+  .pull-italic { font-family: 'Cormorant Garamond', serif !important; font-style: italic; font-weight: 400; }
+
+  /* Hairlines — replace shadows where possible */
+  .hairline { border-top: 1px solid rgba(35,31,26,0.12); }
+
   /* Mobile responsive */
   @media (max-width: 768px) {
     .nav-links { display: none !important; }
+    .nav-cta-desktop { display: none !important; }
+    .nav-burger { display: flex !important; }
     .mobile-sticky-cta { display: block !important; }
     section { padding-left: 16px !important; padding-right: 16px !important; }
     /* grid overrides */
@@ -43,29 +82,66 @@
     [style*="grid-template-columns: repeat(4"] {
       grid-template-columns: repeat(2, 1fr) !important;
     }
+    [style*="grid-template-columns: repeat(3"] {
+      grid-template-columns: 1fr !important;
+    }
     [style*="grid-template-columns: 2fr 1fr 1fr"] {
       grid-template-columns: 1fr !important;
     }
     [style*="grid-template-columns: 64px 1fr"] {
       grid-template-columns: 48px 1fr !important;
     }
+    .mobile-stack { flex-direction: column !important; }
+    .mobile-hide { display: none !important; }
+    .desktop-only { display: none !important; }
+  }
+  @media (min-width: 769px) {
+    .nav-burger { display: none !important; }
+    .mobile-only { display: none !important; }
   }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: #F7F5F2; }
-  ::-webkit-scrollbar-thumb { background: #D4C5B0; border-radius: 3px; }
-
-  /* Selection */
-  ::selection { background: #C67A5A33; }
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
+
+<!-- LocalBusiness JSON-LD for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HealthClub",
+  "name": "AlterEgo Way",
+  "description": "Студия похудения для женщин: джампинг-фитнес, мягкие тренировки, кундалини-йога. Альметьевск и онлайн.",
+  "url": "https://alteregoway.ru/",
+  "telephone": "+7 XXX XXX-XX-XX",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Строителей, 10А (ТЦ Шиша, фитнес-клуб InFitness)",
+    "addressLocality": "Альметьевск",
+    "addressRegion": "Республика Татарстан",
+    "addressCountry": "RU"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Елена Павлова"
+  },
+  "sameAs": [
+    "https://t.me/lenapav_lova"
+  ]
+}
+</script>
 </head>
 <body>
 <div id="root"></div>
 
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
 
 <script type="text/babel" src="alterego-ui.jsx"></script>
 <script type="text/babel" src="alterego-sections.jsx"></script>

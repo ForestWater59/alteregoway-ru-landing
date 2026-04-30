@@ -191,4 +191,124 @@ function FadeIn({ children, delay=0 }) {
   );
 }
 
-Object.assign(window, { QuizModal, ImgPlaceholder, FadeIn });
+// ── BookClassModal — CRO fast-track (no quiz, direct Telegram pre-fill) ─────
+function BookClassModal({ onClose, tweaks }) {
+  const accent = '#B97F6D';
+  const oxblood = '#62302A';
+  const ink = '#231F1A';
+  const inkSec = '#665E55';
+  const inkMuted = '#8E867E';
+  const hairline = 'rgba(35,31,26,0.12)';
+  const serif = "'Cormorant Garamond', Georgia, serif";
+  const sans = "'Manrope', -apple-system, system-ui, sans-serif";
+
+  const [direction, setDirection] = React.useState('soft');
+  const [name, setName] = React.useState('');
+  const [tg, setTg] = React.useState('');
+  const [agree, setAgree] = React.useState(false);
+  const [submitted, setSubmitted] = React.useState(false);
+
+  const directions = [
+    { id:'soft',    label:'Мягкие тренировки',  meta:'Старт 4 мая · Пн+Ср · онлайн',         color:accent },
+    { id:'yoga',    label:'Кундалини-йога',      meta:'Старт 5 мая · Вт+Чт · 6:00 · онлайн',  color:'#8A7AB0' },
+    { id:'jumping', label:'Джампинг (офлайн)',   meta:'ТЦ Шиша · Строителей 10А · InFitness', color:oxblood },
+    { id:'unsure',  label:'Не уверена что выбрать', meta:'Подберём вместе по короткому диалогу', color:inkSec },
+  ];
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!agree) return;
+    const sel = directions.find(d => d.id === direction);
+    const text = encodeURIComponent(
+      `Запись на сайт AlterEgo Way\n\n` +
+      `Направление: ${sel.label}\n` +
+      `Расписание: ${sel.meta}\n` +
+      `Имя: ${name}\n` +
+      (tg ? `Telegram/контакт: ${tg}\n` : '') +
+      `\nСогласие на обработку ПД: да`
+    );
+    window.open(`https://t.me/lenapav_lova?text=${text}`, '_blank');
+    setSubmitted(true);
+  }
+
+  return (
+    <div style={{position:'fixed',inset:0,zIndex:9999,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(35,31,26,0.55)',backdropFilter:'blur(6px)',padding:16}}>
+      <div style={{background:'#F7F5F2',maxWidth:560,width:'100%',padding:'40px 36px 32px',position:'relative',boxShadow:'0 32px 96px rgba(0,0,0,0.18)',maxHeight:'90vh',overflowY:'auto'}}>
+        <button onClick={onClose} style={{position:'absolute',top:16,right:16,background:'transparent',border:`1px solid ${hairline}`,width:32,height:32,cursor:'pointer',fontSize:13,color:inkMuted,fontFamily:sans,display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button>
+
+        {submitted ? (
+          <div style={{textAlign:'center',padding:'32px 0'}}>
+            <div style={{fontFamily:serif,fontSize:48,fontWeight:300,fontStyle:'italic',color:accent,lineHeight:1,marginBottom:16}}>Спасибо</div>
+            <h3 style={{fontFamily:serif,fontSize:28,fontWeight:400,color:ink,marginBottom:16,letterSpacing:'-0.01em'}}>Открыли Telegram</h3>
+            <p style={{color:inkSec,lineHeight:1.65,fontFamily:sans,fontSize:15,maxWidth:360,margin:'0 auto'}}>
+              Сообщение уже&nbsp;готово&nbsp;— осталось нажать «Отправить» в&nbsp;Telegram. Мы&nbsp;ответим в&nbsp;течение часа.
+            </p>
+            <button onClick={onClose} style={{marginTop:32,background:'transparent',color:ink,border:`1px solid ${ink}`,padding:'14px 28px',fontSize:12,fontWeight:600,cursor:'pointer',fontFamily:sans,letterSpacing:'0.12em',textTransform:'uppercase'}}>Закрыть</button>
+          </div>
+        ) : (
+          <>
+            <div style={{fontSize:11,fontWeight:600,letterSpacing:'0.22em',textTransform:'uppercase',color:accent,fontFamily:sans,marginBottom:16}}>Прямая запись</div>
+            <h2 style={{fontFamily:serif,fontSize:'clamp(1.625rem,2vw + 1rem,2.25rem)',fontWeight:400,color:ink,marginBottom:8,letterSpacing:'-0.015em',lineHeight:1.1}}>
+              Запишитесь на&nbsp;<span style={{fontStyle:'italic',color:accent}}>ближайший набор.</span>
+            </h2>
+            <p style={{fontSize:14,color:inkSec,fontFamily:sans,marginBottom:32,lineHeight:1.55}}>
+              Без анкет и&nbsp;форм. Сообщение откроется в&nbsp;Telegram — вы&nbsp;нажмёте «Отправить».
+            </p>
+
+            <form onSubmit={handleSubmit}>
+              <div style={{fontSize:10,fontWeight:600,letterSpacing:'0.18em',textTransform:'uppercase',color:inkMuted,fontFamily:sans,marginBottom:12}}>Направление</div>
+              <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:24}}>
+                {directions.map(d => (
+                  <label key={d.id} style={{display:'flex',gap:14,padding:'14px 16px',cursor:'pointer',border: direction===d.id ? `1.5px solid ${d.color}` : `1px solid ${hairline}`,background: direction===d.id ? '#fff' : 'transparent',transition:'all 0.2s'}}>
+                    <input type="radio" name="direction" value={d.id} checked={direction===d.id} onChange={e=>setDirection(e.target.value)} style={{accentColor:d.color,marginTop:2}}/>
+                    <div style={{flex:1}}>
+                      <div style={{fontFamily:sans,fontSize:14,fontWeight:600,color:ink,letterSpacing:'-0.005em'}}>{d.label}</div>
+                      <div style={{fontSize:12,color:inkMuted,fontFamily:sans,marginTop:2}}>{d.meta}</div>
+                    </div>
+                  </label>
+                ))}
+              </div>
+
+              <input
+                required
+                value={name}
+                onChange={e=>setName(e.target.value)}
+                placeholder="Ваше имя"
+                style={{display:'block',width:'100%',background:'#fff',border:`1px solid ${hairline}`,borderRadius:0,padding:'14px 16px',fontSize:15,marginBottom:12,fontFamily:sans,color:ink,boxSizing:'border-box',outline:'none'}}
+              />
+              <input
+                value={tg}
+                onChange={e=>setTg(e.target.value)}
+                placeholder="@telegram или телефон (если в TG не вы)"
+                style={{display:'block',width:'100%',background:'#fff',border:`1px solid ${hairline}`,borderRadius:0,padding:'14px 16px',fontSize:15,marginBottom:20,fontFamily:sans,color:ink,boxSizing:'border-box',outline:'none'}}
+              />
+
+              <label style={{display:'flex',alignItems:'flex-start',gap:10,marginBottom:24,cursor:'pointer'}}>
+                <input
+                  type="checkbox"
+                  required
+                  checked={agree}
+                  onChange={e=>setAgree(e.target.checked)}
+                  style={{marginTop:3,accentColor:oxblood,flexShrink:0}}
+                />
+                <span style={{fontSize:12,color:inkSec,lineHeight:1.5,fontFamily:sans}}>
+                  Согласна на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;<a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:accent}}>Политикой конфиденциальности</a>
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                disabled={!agree}
+                style={{width:'100%',background: agree ? oxblood : hairline,color: agree ? '#F7F5F2' : inkMuted,border:'none',borderRadius:0,padding:'18px',fontSize:13,fontWeight:600,cursor: agree ? 'pointer' : 'not-allowed',fontFamily:sans,letterSpacing:'0.12em',textTransform:'uppercase'}}
+              >
+                Записаться через Telegram →
+              </button>
+            </form>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { QuizModal, BookClassModal, ImgPlaceholder, FadeIn });

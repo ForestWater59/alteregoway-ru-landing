@@ -1,17 +1,30 @@
-// AlteregoWay — App root, Nav, Footer, Tweaks
+// AlteregoWay — App root, Nav, Footer, Tweaks (v2 redesign 2026-04-30)
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "accentColor": "#C67A5A",
-  "darkColor": "#243B33",
+  "accentColor": "#B97F6D",
+  "darkColor": "#2C2620",
   "headingFont": "Cormorant Garamond",
   "showAnimations": true
 }/*EDITMODE-END*/;
 
-function Nav({ onQuiz, tweaks }) {
+// Premium TOKENS — mirror of sections.jsx for consistency
+const APP_T = {
+  bg:        '#F7F5F2',
+  bgDeep:    '#2C2620',
+  ink:       '#231F1A',
+  inkSec:    '#665E55',
+  inkMuted:  '#8E867E',
+  warm:      '#B97F6D',
+  oxblood:   '#62302A',
+  hairline:  'rgba(35,31,26,0.12)',
+  hairlineL: 'rgba(247,245,242,0.16)',
+  serif:     "'Cormorant Garamond', Georgia, serif",
+  sans:      "'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+};
+
+function Nav({ onQuiz, onBookClass, tweaks }) {
   const [scrolled, setScrolled] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
 
   React.useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 40);
@@ -21,49 +34,58 @@ function Nav({ onQuiz, tweaks }) {
 
   const links = [
     ['Программа', '#method'],
-    ['Результаты', '#results'],
-    ['Отзывы', '#reviews'],
+    ['Расписание', '#schedule'],
+    ['Локация', '#location'],
+    ['О тренере', '#about'],
     ['Тарифы', '#pricing'],
     ['FAQ', '#faq'],
   ];
 
   function scrollTo(id) {
     const el = document.querySelector(id);
-    if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({ top: y, behavior: 'smooth' }); }
+    if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 72; window.scrollTo({ top: y, behavior: 'smooth' }); }
     setMenuOpen(false);
   }
 
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
-      background: scrolled ? 'rgba(247,245,242,0.95)' : 'transparent',
-      backdropFilter: scrolled ? 'blur(12px)' : 'none',
-      borderBottom: scrolled ? '1px solid #E3D6C7' : 'none',
-      transition: 'all 0.3s ease', padding: '0 24px',
+      background: scrolled ? 'rgba(247,245,242,0.92)' : 'transparent',
+      backdropFilter: scrolled ? 'blur(16px)' : 'none',
+      WebkitBackdropFilter: scrolled ? 'blur(16px)' : 'none',
+      borderBottom: scrolled ? `1px solid ${APP_T.hairline}` : '1px solid transparent',
+      transition: 'all 0.3s cubic-bezier(0.16,1,0.3,1)', padding: '0 24px',
     }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', height: 72, gap: 40 }}>
-        <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 22, fontWeight: 600, color: dark, letterSpacing: '0.02em', flex: '0 0 auto' }}>
-          AlterEgo Way
-        </div>
-        <div style={{ display: 'flex', gap: 28, flex: 1, justifyContent: 'center' }} className="nav-links">
+      <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', alignItems: 'center', height: 72, gap: 40 }}>
+        <button onClick={()=>scrollTo('#hero')} style={{ background:'none',border:'none',cursor:'pointer',fontFamily: APP_T.serif, fontSize: 22, fontWeight: 500, color: APP_T.ink, letterSpacing: '-0.005em', flex: '0 0 auto', padding:0 }}>
+          AlterEgo <span style={{fontStyle:'italic',fontWeight:300,color:APP_T.warm}}>Way</span>
+        </button>
+        <div style={{ display: 'flex', gap: 32, flex: 1, justifyContent: 'center' }} className="nav-links">
           {links.map(([label, href]) => (
-            <button key={href} onClick={() => scrollTo(href)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 16, color: dark, fontFamily: "'Inter',sans-serif", fontWeight: 500, opacity: 0.75, letterSpacing: '0.01em' }}>
+            <button key={href} onClick={() => scrollTo(href)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: APP_T.ink, fontFamily: APP_T.sans, fontWeight: 500, opacity: 0.7, letterSpacing: '0.06em', textTransform:'uppercase' }}>
               {label}
             </button>
           ))}
         </div>
-        <button onClick={onQuiz} style={{ background: accent, color: '#fff', border: 'none', borderRadius: 9999, padding: '10px 22px', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter',sans-serif", whiteSpace: 'nowrap', flex: '0 0 auto' }}>
-          Пройти тест
+        <button onClick={onBookClass} className="nav-cta-desktop" style={{ background: APP_T.oxblood, color: '#F7F5F2', border: 'none', borderRadius: 0, padding: '12px 24px', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: APP_T.sans, whiteSpace: 'nowrap', flex: '0 0 auto', letterSpacing:'0.12em', textTransform:'uppercase' }}>
+          Записаться
+        </button>
+        <button onClick={()=>setMenuOpen(!menuOpen)} className="nav-burger" style={{display:'none',background:'none',border:'none',cursor:'pointer',padding:8,flexDirection:'column',gap:5}}>
+          <span style={{width:22,height:1,background:APP_T.ink,display:'block'}}/>
+          <span style={{width:22,height:1,background:APP_T.ink,display:'block'}}/>
         </button>
       </div>
       {menuOpen && (
-        <div style={{ background: '#F7F5F2', borderTop: '1px solid #E3D6C7', padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div style={{ background: APP_T.bg, borderTop: `1px solid ${APP_T.hairline}`, padding: '8px 24px 24px', display: 'flex', flexDirection: 'column', gap: 0 }}>
           {links.map(([label, href]) => (
-            <button key={href} onClick={() => scrollTo(href)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 16, color: dark, fontFamily: "'Inter',sans-serif", padding: '12px 0', textAlign: 'left', borderBottom: '1px solid #E3D6C7' }}>
+            <button key={href} onClick={() => scrollTo(href)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 16, color: APP_T.ink, fontFamily: APP_T.sans, padding: '16px 0', textAlign: 'left', borderBottom: `1px solid ${APP_T.hairline}`, fontWeight:500, letterSpacing:'-0.005em' }}>
               {label}
             </button>
           ))}
-          <button onClick={onQuiz} style={{ background: accent, color: '#fff', border: 'none', borderRadius: 9999, padding: '14px', fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter',sans-serif", marginTop: 8 }}>
+          <button onClick={onBookClass} style={{ background: APP_T.oxblood, color: '#F7F5F2', border: 'none', borderRadius: 0, padding: '16px', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: APP_T.sans, marginTop: 16, letterSpacing:'0.12em', textTransform:'uppercase' }}>
+            Записаться
+          </button>
+          <button onClick={()=>{onQuiz();setMenuOpen(false);}} style={{ background: 'transparent', color: APP_T.ink, border: `1px solid ${APP_T.ink}`, borderRadius: 0, padding: '14px', fontSize: 12, fontWeight: 500, cursor: 'pointer', fontFamily: APP_T.sans, marginTop: 8, letterSpacing:'0.08em', textTransform:'uppercase' }}>
             Пройти тест
           </button>
         </div>
@@ -73,38 +95,50 @@ function Nav({ onQuiz, tweaks }) {
 }
 
 function Footer({ tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
   return (
-    <footer style={{ background: '#1A1210', padding: '56px 24px 32px' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 48, marginBottom: 48 }}>
+    <footer style={{ background: '#1A1612', padding: '80px 24px 32px', borderTop: `1px solid ${APP_T.hairlineL}` }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 48, marginBottom: 64 }}>
           <div>
-            <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 24, color: '#F7F5F2', marginBottom: 16 }}>AlterEgo Way</div>
-            <p style={{ fontSize: 14, color: 'rgba(247,245,242,0.5)', lineHeight: 1.7, fontFamily: "'Inter',sans-serif", maxWidth: 280 }}>
-              Женское пространство трансформации тела и психики. Альметьевск и онлайн.
+            <div style={{ fontFamily: APP_T.serif, fontSize: 28, color: '#F7F5F2', marginBottom: 20, letterSpacing:'-0.005em' }}>
+              AlterEgo <span style={{fontStyle:'italic',fontWeight:300,color:APP_T.warm}}>Way</span>
+            </div>
+            <p style={{ fontSize: 14, color: 'rgba(247,245,242,0.55)', lineHeight: 1.65, fontFamily: APP_T.sans, maxWidth: 320 }}>
+              Студия трансформации тела и&nbsp;психики для женщин. <span style={{fontStyle:'italic',fontFamily:APP_T.serif}}>Десять лет в&nbsp;Альметьевске.</span>
             </p>
           </div>
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(247,245,242,0.35)', marginBottom: 16, fontFamily: "'Inter',sans-serif" }}>Программы</div>
-            {['Джампинг-фитнес', 'Кундалини-йога', 'Ретрит Хайнань', 'Онлайн-поддержка'].map(l => (
-              <div key={l} style={{ fontSize: 14, color: 'rgba(247,245,242,0.6)', marginBottom: 10, fontFamily: "'Inter',sans-serif", cursor: 'pointer' }}>{l}</div>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(247,245,242,0.4)', marginBottom: 20, fontFamily: APP_T.sans }}>Программа</div>
+            {[
+              ['Джампинг (офлайн)', '#location'],
+              ['Мягкие тренировки', '#schedule'],
+              ['Кундалини-йога', '#schedule'],
+              ['Архив ретритов', '#pricing'],
+            ].map(([l, href]) => (
+              <a key={l} href={href} style={{ display:'block',fontSize: 14, color: 'rgba(247,245,242,0.6)', marginBottom: 10, fontFamily: APP_T.sans, cursor: 'pointer',textDecoration:'none' }}>{l}</a>
             ))}
           </div>
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(247,245,242,0.35)', marginBottom: 16, fontFamily: "'Inter',sans-serif" }}>Контакты</div>
-            <div style={{ fontSize: 14, color: 'rgba(247,245,242,0.6)', marginBottom: 10, fontFamily: "'Inter',sans-serif" }}>Альметьевск, Татарстан</div>
-            <a href="https://t.me/lenapav_lova" style={{ display: 'inline-block', background: accent, color: '#fff', borderRadius: 9999, padding: '8px 20px', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter',sans-serif", textDecoration: 'none', marginBottom: 10 }}>Telegram →</a>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(247,245,242,0.4)', marginBottom: 20, fontFamily: APP_T.sans }}>Локация</div>
+            <div style={{ fontSize: 14, color: 'rgba(247,245,242,0.6)', marginBottom: 10, fontFamily: APP_T.sans, lineHeight:1.5 }}>
+              Альметьевск, Татарстан<br/>
+              <span style={{fontStyle:'italic',fontFamily:APP_T.serif}}>ТЦ «Шиша», Строителей 10А</span><br/>
+              Фитнес-клуб InFitness
+            </div>
+          </div>
+          <div>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(247,245,242,0.4)', marginBottom: 20, fontFamily: APP_T.sans }}>Связь</div>
+            <a href="https://t.me/lenapav_lova" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: APP_T.oxblood, color: '#F7F5F2', borderRadius: 0, padding: '12px 22px', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: APP_T.sans, textDecoration: 'none', letterSpacing:'0.12em', textTransform:'uppercase' }}>Telegram →</a>
           </div>
         </div>
-        <div style={{ borderTop: '1px solid rgba(247,245,242,0.08)', paddingTop: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-          <div style={{ fontSize: 13, color: 'rgba(247,245,242,0.3)', fontFamily: "'Inter',sans-serif" }}>© 2024 AlterEgo Way. Все права защищены.</div>
-          <div style={{ display: 'flex', gap: 24 }}>
+        <div style={{ borderTop: `1px solid rgba(247,245,242,0.08)`, paddingTop: 28, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+          <div style={{ fontSize: 12, color: 'rgba(247,245,242,0.35)', fontFamily: APP_T.sans, letterSpacing:'0.02em' }}>© 2026 AlterEgo Way · ИП Павлова Е. Е.</div>
+          <div style={{ display: 'flex', gap: 32 }}>
             {[
               ['Политика конфиденциальности', '/privacy.html'],
               ['Пользовательское соглашение', '/terms.html']
             ].map(([l, href]) => (
-              <a key={l} href={href} target="_blank" rel="noopener" style={{ fontSize: 13, color: 'rgba(247,245,242,0.35)', fontFamily: "'Inter',sans-serif", textDecoration: 'none' }}>{l}</a>
+              <a key={l} href={href} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: 'rgba(247,245,242,0.45)', fontFamily: APP_T.sans, textDecoration: 'none', letterSpacing:'0.02em' }}>{l}</a>
             ))}
           </div>
         </div>
@@ -115,139 +149,29 @@ function Footer({ tweaks }) {
 
 function TweaksPanel({ tweaks, setTweaks, visible }) {
   if (!visible) return null;
-  const accent = tweaks?.accentColor || '#C67A5A';
-  const dark = tweaks?.darkColor || '#243B33';
 
   function update(key, val) {
     const next = { ...tweaks, [key]: val };
     setTweaks(next);
-    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: next }, '*');
+    try { window.parent.postMessage({ type: '__edit_mode_set_keys', edits: next }, '*'); } catch (e) {}
   }
 
   const accentOptions = [
-    { label: 'Терракота', value: '#C67A5A' },
+    { label: 'Терракота', value: '#B97F6D' },
+    { label: 'Оксблад', value: '#62302A' },
+    { label: 'Сэйдж', value: '#969B89' },
     { label: 'Розовый', value: '#C4786F' },
-    { label: 'Золотой', value: '#B08A55' },
-    { label: 'Сиреневый', value: '#8A7AB0' },
   ];
-  const darkOptions = [
-    { label: 'Зелёный', value: '#243B33' },
-    { label: 'Сине-серый', value: '#243447' },
-    { label: 'Сливовый', value: '#2E1F2E' },
-    { label: 'Антрацит', value: '#1F1F2A' },
-  ];
-  const fontOptions = ['Cormorant Garamond', 'Playfair Display', 'PT Serif'];
 
   return (
-    <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9998, background: '#fff', borderRadius: 20, boxShadow: '0 16px 64px rgba(0,0,0,0.15)', padding: '28px', width: 280, border: '1px solid #E3D6C7' }}>
-      <div style={{ fontFamily: "'Inter',sans-serif", fontWeight: 700, fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: dark, marginBottom: 20 }}>Tweaks</div>
-
-      <div style={{ marginBottom: 20 }}>
-        <div style={{ fontSize: 12, color: '#9A8E88', fontFamily: "'Inter',sans-serif", marginBottom: 10, fontWeight: 600 }}>Акцентный цвет</div>
+    <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9998, background: '#fff', borderRadius: 0, boxShadow: '0 16px 64px rgba(0,0,0,0.15)', padding: '24px', width: 240, border: `1px solid ${APP_T.hairline}` }}>
+      <div style={{ fontFamily: APP_T.sans, fontWeight: 700, fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: APP_T.ink, marginBottom: 20 }}>Tweaks · ?dev=1</div>
+      <div style={{ marginBottom: 16 }}>
+        <div style={{ fontSize: 11, color: APP_T.inkMuted, fontFamily: APP_T.sans, marginBottom: 10, fontWeight: 600, letterSpacing:'0.12em', textTransform:'uppercase' }}>Акцент</div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {accentOptions.map(o => (
-            <button key={o.value} onClick={() => update('accentColor', o.value)} title={o.label} style={{ width: 32, height: 32, borderRadius: '50%', background: o.value, border: tweaks.accentColor === o.value ? '3px solid #1A1210' : '2px solid transparent', cursor: 'pointer', outline: 'none' }}/>
+            <button key={o.value} onClick={() => update('accentColor', o.value)} title={o.label} style={{ width: 28, height: 28, borderRadius: 0, background: o.value, border: tweaks.accentColor === o.value ? '2px solid #1A1612' : '1px solid rgba(0,0,0,0.1)', cursor: 'pointer', outline: 'none' }}/>
           ))}
-        </div>
-      </div>
-
-      <div style={{ marginBottom: 20 }}>
-        <div style={{ fontSize: 12, color: '#9A8E88', fontFamily: "'Inter',sans-serif", marginBottom: 10, fontWeight: 600 }}>Тёмный цвет</div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {darkOptions.map(o => (
-            <button key={o.value} onClick={() => update('darkColor', o.value)} title={o.label} style={{ width: 32, height: 32, borderRadius: '50%', background: o.value, border: tweaks.darkColor === o.value ? '3px solid #C67A5A' : '2px solid transparent', cursor: 'pointer', outline: 'none' }}/>
-          ))}
-        </div>
-      </div>
-
-      <div style={{ marginBottom: 8 }}>
-        <div style={{ fontSize: 12, color: '#9A8E88', fontFamily: "'Inter',sans-serif", marginBottom: 10, fontWeight: 600 }}>Шрифт заголовков</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          {fontOptions.map(f => (
-            <button key={f} onClick={() => update('headingFont', f)} style={{ textAlign: 'left', background: tweaks.headingFont === f ? '#EDE8E0' : 'transparent', border: 'none', borderRadius: 8, padding: '8px 12px', cursor: 'pointer', fontFamily: `'${f}',serif`, fontSize: 15, color: dark }}>
-              {f}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function AnnouncementPopup({ onClose, tweaks }) {
-  const accent = tweaks?.accentColor || '#C67A5A';
-  const dark = tweaks?.darkColor || '#243B33';
-
-  return (
-    <div style={{position:'fixed',inset:0,zIndex:10000,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(36,59,51,0.5)',backdropFilter:'blur(6px)',padding:16}}>
-      <div style={{background:'#FBF9F6',borderRadius:28,maxWidth:760,width:'100%',overflow:'hidden',boxShadow:'0 32px 80px rgba(0,0,0,0.18)',position:'relative'}}>
-
-        {/* Shared top banner - warm blush */}
-        <div style={{background:'linear-gradient(135deg,#D4927A 0%,#C67A5A 100%)',padding:'22px 36px 20px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
-          <div>
-            <div style={{fontSize:11,fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',color:'rgba(255,255,255,0.65)',fontFamily:"'Inter',sans-serif",marginBottom:4}}>Новинки · Апрель 2026</div>
-            <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:26,fontWeight:600,color:'#fff',lineHeight:1.1,margin:0}}>Два новых формата — выбери свой</h2>
-          </div>
-          <button onClick={onClose} style={{background:'rgba(255,255,255,0.2)',border:'none',borderRadius:'50%',width:34,height:34,cursor:'pointer',fontSize:16,color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>✕</button>
-        </div>
-
-        {/* Two columns */}
-        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr'}}>
-
-          {/* Left: Джампинг INFITNO */}
-          <div style={{padding:'24px 28px 28px',borderRight:'1px solid #EDE8E0'}}>
-            <div style={{fontSize:11,fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',color:accent,fontFamily:"'Inter',sans-serif",marginBottom:8}}>Новый зал</div>
-            <h3 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:24,color:dark,marginBottom:16,lineHeight:1.2}}>Джампинг в INFITNO</h3>
-            <div style={{display:'flex',flexDirection:'column',gap:10,marginBottom:20}}>
-              {[
-                {icon:'🕕', main:'Пн / Ср / Пт · 18:00', sub:'Удобное вечернее время'},
-                {icon:'📍', main:'Строителей 10а', sub:'Фитнес-клуб INFITNO, Альметьевск'},
-                {icon:'⚡', main:'Мест мало!', sub:'Группа небольшая — успейте', hl:true},
-              ].map((item,i)=>(
-                <div key={i} style={{display:'flex',gap:10,alignItems:'center',background:item.hl?'#FFF4EE':'transparent',borderRadius:10,padding:item.hl?'10px 12px':'2px 0'}}>
-                  <div style={{width:32,height:32,borderRadius:8,background:item.hl?`${accent}20`:'#F0EDE8',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,flexShrink:0}}>{item.icon}</div>
-                  <div>
-                    <div style={{fontFamily:"'Inter',sans-serif",fontWeight:600,color:item.hl?accent:dark,fontSize:13}}>{item.main}</div>
-                    <div style={{fontSize:11,color:'#9A8E88',fontFamily:"'Inter',sans-serif"}}>{item.sub}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <a href="https://t.me/lenapav_lova" target="_blank" rel="noopener noreferrer" style={{display:'block',background:accent,color:'#fff',borderRadius:9999,padding:'13px',fontSize:14,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif",textAlign:'center',textDecoration:'none'}}>
-              Записаться →
-            </a>
-          </div>
-
-          {/* Right: Кундалини */}
-          <div style={{padding:'24px 28px 28px'}}>
-            <div style={{fontSize:11,fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',color:'#8A7AB0',fontFamily:"'Inter',sans-serif",marginBottom:8}}>Старт 5 мая</div>
-            <h3 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:24,color:dark,marginBottom:16,lineHeight:1.2}}>Кундалини-йога</h3>
-            <div style={{display:'flex',flexDirection:'column',gap:10,marginBottom:20}}>
-              {[
-                {icon:'✨', main:'Вт / Чт · 6:00', sub:'Онлайн + Парк здоровья'},
-                {icon:'🎥', main:'Запись в закрытой группе', sub:'Практики для энергии и чакр'},
-                {icon:'💜', main:'Первый месяц — 2 900 ₽', sub:'Специальная цена для старта', hl:true},
-              ].map((item,i)=>(
-                <div key={i} style={{display:'flex',gap:10,alignItems:'center',background:item.hl?'#F5F0FF':'transparent',borderRadius:10,padding:item.hl?'10px 12px':'2px 0'}}>
-                  <div style={{width:32,height:32,borderRadius:8,background:item.hl?'rgba(138,122,176,0.15)':'#F0EDE8',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,flexShrink:0}}>{item.icon}</div>
-                  <div>
-                    <div style={{fontFamily:"'Inter',sans-serif",fontWeight:600,color:item.hl?'#8A7AB0':dark,fontSize:13}}>{item.main}</div>
-                    <div style={{fontSize:11,color:'#9A8E88',fontFamily:"'Inter',sans-serif"}}>{item.sub}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <a href="https://t.me/lenapav_lova" target="_blank" rel="noopener noreferrer" style={{display:'block',background:'#8A7AB0',color:'#fff',borderRadius:9999,padding:'13px',fontSize:14,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif",textAlign:'center',textDecoration:'none'}}>
-              Записаться →
-            </a>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div style={{padding:'12px 36px 16px',borderTop:'1px solid #EDE8E0',textAlign:'center'}}>
-          <button onClick={onClose} style={{background:'transparent',color:'#B0A8A2',border:'none',fontSize:13,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
-            Посмотреть сайт сначала
-          </button>
         </div>
       </div>
     </div>
@@ -256,9 +180,26 @@ function AnnouncementPopup({ onClose, tweaks }) {
 
 function App() {
   const [quizOpen, setQuizOpen] = React.useState(false);
-  const [announcementOpen, setAnnouncementOpen] = React.useState(true);
+  const [bookClassOpen, setBookClassOpen] = React.useState(false);
+  const [announcementOpen, setAnnouncementOpen] = React.useState(false);
   const [tweaks, setTweaks] = React.useState(TWEAK_DEFAULTS);
   const [tweaksVisible, setTweaksVisible] = React.useState(false);
+
+  // First-load: only show announcement popup if user hasn't seen v2 + URL allows
+  React.useEffect(() => {
+    try {
+      const seen = localStorage.getItem('aew_popup_seen_v2');
+      if (!seen) {
+        // Defer 800ms so user sees hero first
+        setTimeout(() => setAnnouncementOpen(true), 800);
+      }
+    } catch (e) {}
+  }, []);
+
+  function closeAnnouncement() {
+    setAnnouncementOpen(false);
+    try { localStorage.setItem('aew_popup_seen_v2', '1'); } catch (e) {}
+  }
 
   React.useEffect(() => {
     // Apply heading font
@@ -269,43 +210,101 @@ function App() {
   }, [tweaks.headingFont]);
 
   React.useEffect(() => {
-    window.addEventListener('message', (e) => {
+    // TweaksPanel is gated by ?dev=1 URL param OR postMessage from Claude design studio
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('dev')) setTweaksVisible(true);
+
+    const msgHandler = (e) => {
       if (e.data?.type === '__activate_edit_mode') setTweaksVisible(true);
       if (e.data?.type === '__deactivate_edit_mode') setTweaksVisible(false);
-    });
-    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    };
+    window.addEventListener('message', msgHandler);
+    try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch (e) {}
+    return () => window.removeEventListener('message', msgHandler);
   }, []);
 
   const t = tweaks;
 
   return (
     <>
-      <Nav onQuiz={() => setQuizOpen(true)} tweaks={t} />
+      <Nav onQuiz={() => setQuizOpen(true)} onBookClass={() => setBookClassOpen(true)} tweaks={t} />
       <main>
-        <HeroSection onQuiz={() => setQuizOpen(true)} tweaks={t} />
+        <HeroSection onQuiz={() => setQuizOpen(true)} onBookClass={() => setBookClassOpen(true)} tweaks={t} />
+        <NewLocationBanner tweaks={t} />
         <PainSection tweaks={t} />
         <WhyDietsSection tweaks={t} />
-        <MethodSection onQuiz={() => setQuizOpen(true)} tweaks={t} />
+        <MethodSection onQuiz={() => setQuizOpen(true)} onBookClass={() => setBookClassOpen(true)} tweaks={t} />
+        <ScheduleSection tweaks={t} />
+        <LocationSection tweaks={t} />
         <AboutSection tweaks={t} />
         <ResultsSection tweaks={t} />
         <TestimonialsSection tweaks={t} />
-        <HowItWorksSection onQuiz={() => setQuizOpen(true)} tweaks={t} />
-        <PricingSection onQuiz={() => setQuizOpen(true)} tweaks={t} />
+        <HowItWorksSection onQuiz={() => setQuizOpen(true)} onBookClass={() => setBookClassOpen(true)} tweaks={t} />
+        <PricingSection onQuiz={() => setQuizOpen(true)} onBookClass={() => setBookClassOpen(true)} tweaks={t} />
         <FAQSection tweaks={t} />
-        <FinalCTASection onQuiz={() => setQuizOpen(true)} tweaks={t} />
+        <FinalCTASection onQuiz={() => setQuizOpen(true)} onBookClass={() => setBookClassOpen(true)} tweaks={t} />
       </main>
       <Footer tweaks={t} />
       {quizOpen && <QuizModal onClose={() => setQuizOpen(false)} tweaks={t} />}
-      {announcementOpen && <AnnouncementPopup onClose={() => setAnnouncementOpen(false)} tweaks={t} />}
+      {bookClassOpen && <BookClassModal onClose={() => setBookClassOpen(false)} tweaks={t} />}
+      {announcementOpen && <AnnouncementPopup onClose={closeAnnouncement} tweaks={t} />}
       <TweaksPanel tweaks={t} setTweaks={setTweaks} visible={tweaksVisible} />
 
-      {/* Sticky mobile CTA */}
-      <div className="mobile-sticky-cta" style={{ position: 'fixed', bottom: 0, left: 0, right: 0, padding: '12px 16px', background: 'rgba(247,245,242,0.96)', backdropFilter: 'blur(8px)', borderTop: '1px solid #E3D6C7', zIndex: 900, display: 'none' }}>
-        <button onClick={() => setQuizOpen(true)} style={{ width: '100%', background: t.accentColor || '#C67A5A', color: '#fff', border: 'none', borderRadius: 9999, padding: '15px', fontSize: 15, fontWeight: 600, cursor: 'pointer', fontFamily: "'Inter',sans-serif" }}>
-          Пройти тест и получить план →
+      {/* Sticky mobile CTA — display:none default, .mobile-sticky-cta CSS rule shows on mobile */}
+      <div className="mobile-sticky-cta" style={{ position: 'fixed', bottom: 0, left: 0, right: 0, padding: '12px 16px 14px', background: 'rgba(247,245,242,0.96)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderTop: `1px solid ${APP_T.hairline}`, zIndex: 900, display: 'none' }}>
+        <button onClick={() => setBookClassOpen(true)} style={{ width: '100%', background: APP_T.oxblood, color: '#F7F5F2', border: 'none', borderRadius: 0, padding: '15px', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: APP_T.sans, letterSpacing:'0.12em', textTransform:'uppercase' }}>
+          Записаться на ближайший набор →
         </button>
       </div>
     </>
+  );
+}
+
+// ── ANNOUNCEMENT POPUP — shown once per visitor (localStorage) ─────────
+function AnnouncementPopup({ onClose, tweaks }) {
+  return (
+    <div style={{position:'fixed',inset:0,zIndex:10000,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(35,31,26,0.55)',backdropFilter:'blur(8px)',padding:16}}>
+      <div style={{background:'#FBF9F6',maxWidth:760,width:'100%',overflow:'hidden',boxShadow:'0 32px 96px rgba(0,0,0,0.18)',position:'relative'}}>
+        <div style={{background:APP_T.bgDeep,padding:'28px 36px 24px',display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:24}}>
+          <div>
+            <div style={{fontSize:11,fontWeight:600,letterSpacing:'0.22em',textTransform:'uppercase',color:APP_T.warm,fontFamily:APP_T.sans,marginBottom:8}}>Открытия · апрель–май 2026</div>
+            <h2 style={{fontFamily:APP_T.serif,fontSize:'clamp(1.5rem,2vw + 1rem,2rem)',fontWeight:400,color:'#F7F5F2',lineHeight:1.05,margin:0,letterSpacing:'-0.015em'}}>Два новых формата<br/><span style={{fontStyle:'italic',color:APP_T.warm}}>и одна новая локация.</span></h2>
+          </div>
+          <button onClick={onClose} style={{background:'transparent',border:`1px solid rgba(247,245,242,0.3)`,width:36,height:36,cursor:'pointer',fontSize:14,color:'#F7F5F2',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,fontFamily:APP_T.sans}}>✕</button>
+        </div>
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr'}}>
+          <div style={{padding:'28px 32px',borderRight:`1px solid ${APP_T.hairline}`}}>
+            <div style={{fontSize:10,fontWeight:600,letterSpacing:'0.22em',textTransform:'uppercase',color:APP_T.oxblood,fontFamily:APP_T.sans,marginBottom:12}}>Новая локация</div>
+            <h3 style={{fontFamily:APP_T.serif,fontSize:24,fontWeight:400,color:APP_T.ink,marginBottom:20,lineHeight:1.15,letterSpacing:'-0.01em'}}>Джампинг в&nbsp;ТЦ&nbsp;Шиша</h3>
+            <div style={{display:'flex',flexDirection:'column',gap:12,marginBottom:24,fontSize:13,fontFamily:APP_T.sans,lineHeight:1.5,color:APP_T.inkSec}}>
+              <div><span style={{color:APP_T.inkMuted,fontSize:11,fontWeight:600,letterSpacing:'0.16em',textTransform:'uppercase',display:'block',marginBottom:2}}>Адрес</span>ул. Строителей, 10А · InFitness</div>
+              <div><span style={{color:APP_T.inkMuted,fontSize:11,fontWeight:600,letterSpacing:'0.16em',textTransform:'uppercase',display:'block',marginBottom:2}}>Формат</span>Только офлайн · группа</div>
+              <div style={{color:APP_T.warm,fontStyle:'italic',fontFamily:APP_T.serif,fontSize:15}}>Места ограничены — запись открыта</div>
+            </div>
+            <a href={`https://t.me/lenapav_lova?text=${encodeURIComponent('Запись на джампинг в новую группу (ТЦ Шиша, Строителей 10А)')}`} target="_blank" rel="noopener noreferrer" style={{display:'block',background:APP_T.oxblood,color:'#F7F5F2',padding:'13px',fontSize:12,fontWeight:600,cursor:'pointer',fontFamily:APP_T.sans,textAlign:'center',textDecoration:'none',letterSpacing:'0.12em',textTransform:'uppercase'}}>
+              Записаться →
+            </a>
+          </div>
+          <div style={{padding:'28px 32px'}}>
+            <div style={{fontSize:10,fontWeight:600,letterSpacing:'0.22em',textTransform:'uppercase',color:'#8A7AB0',fontFamily:APP_T.sans,marginBottom:12}}>Старты 4 и 5 мая</div>
+            <h3 style={{fontFamily:APP_T.serif,fontSize:24,fontWeight:400,color:APP_T.ink,marginBottom:20,lineHeight:1.15,letterSpacing:'-0.01em'}}>Мягкие тренировки <span style={{fontStyle:'italic'}}>и&nbsp;йога</span></h3>
+            <div style={{display:'flex',flexDirection:'column',gap:12,marginBottom:24,fontSize:13,fontFamily:APP_T.sans,lineHeight:1.5,color:APP_T.inkSec}}>
+              <div><span style={{color:APP_T.inkMuted,fontSize:11,fontWeight:600,letterSpacing:'0.16em',textTransform:'uppercase',display:'block',marginBottom:2}}>Мягкие · 4 мая</span>Пн / Ср · онлайн</div>
+              <div><span style={{color:APP_T.inkMuted,fontSize:11,fontWeight:600,letterSpacing:'0.16em',textTransform:'uppercase',display:'block',marginBottom:2}}>Йога · 5 мая</span>Вт / Чт, 6:00 · онлайн</div>
+              <div style={{color:'#8A7AB0',fontStyle:'italic',fontFamily:APP_T.serif,fontSize:15}}>Видимый результат — 2 недели</div>
+            </div>
+            <a href="#schedule" onClick={onClose} style={{display:'block',background:'transparent',color:APP_T.ink,padding:'12px',border:`1px solid ${APP_T.ink}`,fontSize:12,fontWeight:600,cursor:'pointer',fontFamily:APP_T.sans,textAlign:'center',textDecoration:'none',letterSpacing:'0.12em',textTransform:'uppercase'}}>
+              Расписание →
+            </a>
+          </div>
+        </div>
+        <div style={{padding:'14px 36px 16px',borderTop:`1px solid ${APP_T.hairline}`,textAlign:'center'}}>
+          <button onClick={onClose} style={{background:'transparent',color:APP_T.inkMuted,border:'none',fontSize:12,cursor:'pointer',fontFamily:APP_T.sans,letterSpacing:'0.04em'}}>
+            Посмотреть сайт сначала
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 

@@ -1,62 +1,110 @@
-// AlteregoWay — Page Sections
+// AlteregoWay — Page Sections (v2 redesign 2026-04-30, premium US-tier)
 
-function SectionLabel({ text, color }) {
+// Premium TOKENS — editorial wellness, warm-cream + oxblood + dusty-terracotta
+const TOKENS = {
+  color: {
+    bgPrimary:    '#F7F5F2',                       // warm cream
+    bgSecondary:  '#EFEAE2',                       // cream-deeper
+    bgDeep:       '#2C2620',                       // warm near-black
+    inkPrimary:   '#231F1A',                       // warm dark
+    inkSecondary: '#665E55',                       // warm taupe
+    inkMuted:     '#8E867E',                       // captions
+    accentWarm:   '#B97F6D',                       // dusty terracotta — links, hover, photo tint
+    accentDeep:   '#62302A',                       // oxblood — primary CTA only
+    accentSage:   '#969B89',                       // sage — secondary chips
+    hairline:     'rgba(35,31,26,0.12)',
+    hairlineLight:'rgba(247,245,242,0.16)',
+  },
+  font: {
+    serif: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
+    sans:  "'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
+  },
+};
+const T = TOKENS;
+
+// ── Atomic helpers ──────────────────────────────────────────
+function SectionLabel({ text, color, light }) {
   return (
-    <div style={{fontSize:12,fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',color:color||'#C67A5A',marginBottom:16,fontFamily:"'Inter',sans-serif"}}>
+    <div style={{fontSize:11,fontWeight:600,letterSpacing:'0.18em',textTransform:'uppercase',color: color || (light ? 'rgba(247,245,242,0.55)' : T.color.accentWarm),marginBottom:24,fontFamily:T.font.sans}}>
       {text}
     </div>
   );
 }
 
-// ── HERO ──────────────────────────────────────────────────
-function HeroSection({ onQuiz, tweaks }) {
-  const accent = tweaks?.accentColor || '#C67A5A';
-  const dark = tweaks?.darkColor || '#243B33';
+function Numeral({ n, light }) {
   return (
-    <section id="hero" data-screen-label="Hero" style={{background:'#F7F5F2',minHeight:'100vh',display:'flex',alignItems:'center',paddingTop:96}}>
-      <div style={{maxWidth:1200,margin:'0 auto',padding:'64px 24px',display:'grid',gridTemplateColumns:'1fr 1fr',gap:64,alignItems:'center',width:'100%'}}>
+    <div style={{fontFamily:T.font.serif,fontSize:'clamp(2.5rem,4vw,3.5rem)',fontWeight:300,color: light ? 'rgba(247,245,242,0.45)' : 'rgba(35,31,26,0.35)',letterSpacing:'-0.02em',lineHeight:1,fontStyle:'italic'}}>
+      {n}
+    </div>
+  );
+}
+
+function PrimaryCTA({ children, onClick, href, target }) {
+  const style = {
+    display:'inline-flex',alignItems:'center',gap:10,
+    background:T.color.accentDeep,color:'#F7F5F2',
+    border:'none',borderRadius:0,
+    padding:'18px 36px',
+    fontSize:14,fontWeight:600,letterSpacing:'0.12em',textTransform:'uppercase',
+    cursor:'pointer',fontFamily:T.font.sans,
+    textDecoration:'none',
+    transition:'background 0.25s cubic-bezier(0.16,1,0.3,1)',
+  };
+  if (href) return <a href={href} target={target} rel="noopener noreferrer" style={style}>{children}</a>;
+  return <button onClick={onClick} style={style}>{children}</button>;
+}
+
+function SecondaryCTA({ children, onClick, href, target, light }) {
+  const ink = light ? '#F7F5F2' : T.color.inkPrimary;
+  const style = {
+    display:'inline-flex',alignItems:'center',gap:8,
+    background:'transparent',color:ink,
+    border:'none',borderBottom:`1px solid ${ink}`,
+    paddingBottom:6,paddingLeft:0,paddingRight:0,paddingTop:0,
+    fontSize:13,fontWeight:500,letterSpacing:'0.08em',textTransform:'uppercase',
+    cursor:'pointer',fontFamily:T.font.sans,
+    textDecoration:'none',
+  };
+  if (href) return <a href={href} target={target} rel="noopener noreferrer" style={style}>{children}</a>;
+  return <button onClick={onClick} style={style}>{children}</button>;
+}
+
+// ── HERO — editorial split with serif headline ────────────────────────
+function HeroSection({ onQuiz, onBookClass, tweaks }) {
+  return (
+    <section id="hero" data-screen-label="Hero" style={{background:T.color.bgPrimary,minHeight:'100vh',display:'flex',alignItems:'center',paddingTop:120,paddingBottom:80}}>
+      <div style={{maxWidth:1280,margin:'0 auto',padding:'0 32px',display:'grid',gridTemplateColumns:'minmax(0,1.05fr) minmax(0,0.95fr)',gap:80,alignItems:'center',width:'100%'}}>
         <div>
           <FadeIn>
-            <div style={{display:'inline-block',background:'#EDE8E0',borderRadius:9999,padding:'6px 16px',fontSize:13,color:dark,fontFamily:"'Inter',sans-serif",fontWeight:500,marginBottom:32}}>
-              Альметьевск · Онлайн · Ретриты
+            <div style={{fontSize:11,fontWeight:600,letterSpacing:'0.22em',textTransform:'uppercase',color:T.color.inkSecondary,marginBottom:32,fontFamily:T.font.sans}}>
+              Альметьевск · Онлайн · 10 лет практики
             </div>
-            <h1 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(38px,4.5vw,62px)',fontWeight:600,color:dark,lineHeight:1.12,marginBottom:24,letterSpacing:'-0.01em'}}>
-              Похудение для женщин<br/>через движение<br/>и психологию тела
+            <h1 style={{fontFamily:T.font.serif,fontSize:'clamp(2.75rem,6vw + 1rem,5.75rem)',fontWeight:400,color:T.color.inkPrimary,lineHeight:0.98,marginBottom:32,letterSpacing:'-0.02em'}}>
+              Тело,<br/>
+              <span style={{fontStyle:'italic',fontWeight:300,color:T.color.accentWarm}}>в которое возвращаешься.</span>
             </h1>
-            <p style={{fontSize:'clamp(16px,1.4vw,19px)',color:'#5A4E49',lineHeight:1.75,marginBottom:36,fontFamily:"'Inter',sans-serif",maxWidth:480}}>
-              Скинь 3–10 кг, убери объёмы и целлюлит, перестань заедать стресс — через джампинг-фитнес, кундалини-йогу и мягкую работу с телом и головой. Без жёстких диет.
+            <p style={{fontSize:'clamp(1rem,0.4vw + 1rem,1.25rem)',color:T.color.inkSecondary,lineHeight:1.6,marginBottom:40,fontFamily:T.font.sans,maxWidth:520}}>
+              Джампинг офлайн в&nbsp;Альметьевске, мягкие тренировки и&nbsp;кундалини-йога — онлайн или офлайн. Без жёстких диет, без надрыва. Десять лет одной студии.
             </p>
-            <div style={{display:'flex',flexWrap:'wrap',gap:12,marginBottom:40}}>
-              {['Без жёстких диет','Оффлайн + онлайн','1000+ клиенток'].map(b=>(
-                <span key={b} style={{display:'flex',alignItems:'center',gap:6,fontSize:14,color:dark,fontFamily:"'Inter',sans-serif",fontWeight:500}}>
-                  <span style={{width:6,height:6,borderRadius:'50%',background:accent,display:'inline-block'}}/>
-                  {b}
-                </span>
-              ))}
+            <div style={{display:'flex',flexWrap:'wrap',gap:24,alignItems:'center',marginBottom:32}}>
+              <PrimaryCTA onClick={onBookClass}>Записаться на ближайший набор →</PrimaryCTA>
+              <SecondaryCTA onClick={onQuiz}>Пройти тест и подобрать формат</SecondaryCTA>
             </div>
-            <div style={{display:'flex',flexWrap:'wrap',gap:12,alignItems:'center'}}>
-              <button onClick={onQuiz} style={{background:accent,color:'#fff',border:'none',borderRadius:9999,padding:'16px 32px',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif",letterSpacing:'0.01em',boxShadow:`0 8px 32px ${accent}44`}}>
-                Пройти тест и получить план
-              </button>
-              <button onClick={()=>document.getElementById('pricing')?.scrollIntoView({behavior:'smooth'})} style={{background:'transparent',color:dark,border:`1.5px solid ${dark}`,borderRadius:9999,padding:'15px 28px',fontSize:15,fontWeight:500,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
-                Записаться на пробную →
-              </button>
+            <div style={{display:'flex',gap:24,flexWrap:'wrap',fontSize:13,color:T.color.inkMuted,fontFamily:T.font.sans,letterSpacing:'0.04em'}}>
+              <span>Старты <strong style={{color:T.color.inkPrimary,fontWeight:600}}>4 и 5 мая</strong></span>
+              <span style={{color:T.color.hairline}}>·</span>
+              <span>Бесплатная консультация</span>
             </div>
-            <p style={{marginTop:16,fontSize:13,color:'#9A8E88',fontFamily:"'Inter',sans-serif"}}>Бесплатно, ни к чему не обязывает · Ближайший набор с 1 мая</p>
           </FadeIn>
         </div>
-        <FadeIn delay={0.15}>
+        <FadeIn delay={0.18}>
           <div style={{position:'relative'}}>
-            <div style={{borderRadius:24,overflow:'hidden',aspectRatio:'4/5',background:'#E3D6C7'}}>
+            <div style={{aspectRatio:'4/5',overflow:'hidden',background:T.color.bgSecondary}}>
               <img src="uploads/photo_2026-04-25_16-02-21.jpg" alt="Тренер AlterEgo Way" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'top'}}/>
             </div>
-            <div style={{position:'absolute',bottom:-24,left:-24,background:'#fff',borderRadius:16,padding:'20px 24px',boxShadow:'0 8px 32px rgba(0,0,0,0.08)',minWidth:180}}>
-              <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:32,fontWeight:600,color:dark}}>1000+</div>
-              <div style={{fontSize:13,color:'#7A706A',fontFamily:"'Inter',sans-serif"}}>женщин прошли трансформацию</div>
-            </div>
-            <div style={{position:'absolute',top:-16,right:-16,background:accent,borderRadius:16,padding:'16px 20px',color:'#fff'}}>
-              <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,fontWeight:600}}>−10 кг</div>
-              <div style={{fontSize:12,fontFamily:"'Inter',sans-serif",opacity:0.85}}>за 3 месяца</div>
+            <div style={{position:'absolute',bottom:32,left:-32,background:T.color.bgPrimary,padding:'24px 28px',minWidth:200,borderLeft:`2px solid ${T.color.accentDeep}`,boxShadow:'0 24px 48px rgba(35,31,26,0.06)'}}>
+              <div style={{fontFamily:T.font.serif,fontSize:48,fontWeight:300,color:T.color.inkPrimary,lineHeight:1,letterSpacing:'-0.03em'}}>10</div>
+              <div style={{fontSize:11,fontWeight:600,letterSpacing:'0.18em',textTransform:'uppercase',color:T.color.inkSecondary,fontFamily:T.font.sans,marginTop:8}}>лет одной студии<br/>в&nbsp;Альметьевске</div>
             </div>
           </div>
         </FadeIn>
@@ -65,38 +113,62 @@ function HeroSection({ onQuiz, tweaks }) {
   );
 }
 
+// ── NEW LOCATION BANNER — full-width strip immediately after Hero ──
+function NewLocationBanner({ tweaks }) {
+  return (
+    <section id="location-banner" style={{background:T.color.bgDeep,padding:'24px 24px',borderBottom:`1px solid ${T.color.hairlineLight}`}}>
+      <div style={{maxWidth:1280,margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between',gap:24,flexWrap:'wrap'}} className="mobile-stack">
+        <div style={{display:'flex',alignItems:'center',gap:16,flex:'1 1 auto'}}>
+          <div style={{width:40,height:40,borderRadius:'50%',background:T.color.accentDeep,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,fontFamily:T.font.serif,fontSize:18,color:'#F7F5F2',fontStyle:'italic',fontWeight:300}}>
+            ↗
+          </div>
+          <div>
+            <div style={{fontSize:11,fontWeight:600,letterSpacing:'0.18em',textTransform:'uppercase',color:T.color.accentWarm,fontFamily:T.font.sans,marginBottom:4}}>Открытие · набор открыт</div>
+            <div style={{fontFamily:T.font.serif,fontSize:'clamp(1.125rem,1.5vw + 0.5rem,1.5rem)',color:'#F7F5F2',lineHeight:1.3}}>
+              Новая группа джампинга — <span style={{fontStyle:'italic',color:T.color.accentWarm}}>ТЦ Шиша, ул. Строителей 10А</span>, фитнес-клуб InFitness
+            </div>
+          </div>
+        </div>
+        <SecondaryCTA href="#location" light>Подробнее →</SecondaryCTA>
+      </div>
+    </section>
+  );
+}
+
 // ── PAIN ─────────────────────────────────────────────────
 function PainSection({ tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
   const pains = [
-    { icon: '🔄', text: 'Сели на диету, похудели — и снова набрали всё обратно' },
-    { icon: '😔', text: 'Стыдно идти в зал — кажется, что все смотрят и осуждают' },
-    { icon: '🍫', text: 'Вечером после стресса рука сама тянется к сладкому' },
-    { icon: '⏰', text: 'Нет времени, сил и мотивации — откладываете «с понедельника»' },
-    { icon: '📉', text: 'Уже перепробовали всё: диеты, марафоны, приложения — не работает' },
-    { icon: '💭', text: 'Думаете о еде слишком много, контролируете каждый кусок' },
-    { icon: '😴', text: 'Хроническая усталость — нет энергии ни на спорт, ни на себя' },
-    { icon: '🪞', text: 'Избегаете фотографий и зеркал — тело воспринимается как чужое' },
+    'Сели на диету, похудели — и снова набрали всё обратно',
+    'Стыдно идти в зал — кажется, что все смотрят и осуждают',
+    'Вечером после стресса рука сама тянется к сладкому',
+    'Нет времени, сил и мотивации — откладываете «с понедельника»',
+    'Уже перепробовали всё: диеты, марафоны, приложения — не работает',
+    'Думаете о еде слишком много, контролируете каждый кусок',
+    'Хроническая усталость — нет энергии ни на спорт, ни на себя',
+    'Избегаете фотографий и зеркал — тело воспринимается как чужое',
   ];
   return (
-    <section id="pain" data-screen-label="Pain" style={{background:'#EDE8E0',padding:'96px 24px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto'}}>
-        <FadeIn>
-          <SectionLabel text="Узнаёте себя?" color={accent}/>
-          <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(30px,3.5vw,48px)',color:dark,marginBottom:16,maxWidth:640,lineHeight:1.2}}>
-            Почему похудеть так сложно: честный разговор
-          </h2>
-          <p style={{fontSize:17,color:'#5A4E49',lineHeight:1.7,maxWidth:560,marginBottom:56,fontFamily:"'Inter',sans-serif"}}>
-            Вы не слабовольная и не «без силы воли». Проблема не в вас — в системе, которую вы применяете.
-          </p>
-        </FadeIn>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:16,alignItems:'stretch'}}>
+    <section id="pain" data-screen-label="Pain" style={{background:T.color.bgSecondary,padding:'120px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto'}}>
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:80,marginBottom:64,alignItems:'end'}}>
+          <FadeIn>
+            <SectionLabel text="Узнаёте себя?"/>
+            <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,3vw + 1rem,3.5rem)',fontWeight:400,color:T.color.inkPrimary,lineHeight:1.1,letterSpacing:'-0.015em'}}>
+              Почему похудеть так сложно — <span style={{fontStyle:'italic',fontWeight:300}}>честный разговор</span>.
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <p style={{fontSize:18,color:T.color.inkSecondary,lineHeight:1.65,fontFamily:T.font.sans,maxWidth:480}}>
+              Вы&nbsp;не&nbsp;слабовольная и&nbsp;не «без силы воли». Проблема не&nbsp;в&nbsp;вас — в&nbsp;системе, которую вы&nbsp;применяете.
+            </p>
+          </FadeIn>
+        </div>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:0,borderTop:`1px solid ${T.color.hairline}`}}>
           {pains.map((p,i)=>(
-            <FadeIn key={i} delay={i*0.07}>
-              <div style={{background:'#F7F5F2',borderRadius:16,padding:'24px',display:'flex',gap:14,alignItems:'flex-start',height:'100%',boxSizing:'border-box'}}>
-                <span style={{fontSize:26,lineHeight:1,flexShrink:0}}>{p.icon}</span>
-                <p style={{fontSize:15,color:'#4A4240',lineHeight:1.6,fontFamily:"'Inter',sans-serif",margin:0}}>{p.text}</p>
+            <FadeIn key={i} delay={i*0.05}>
+              <div style={{padding:'32px 28px',borderRight:`1px solid ${T.color.hairline}`,borderBottom:`1px solid ${T.color.hairline}`,height:'100%',boxSizing:'border-box',display:'flex',flexDirection:'column',gap:16}}>
+                <div style={{fontFamily:T.font.serif,fontSize:24,fontWeight:300,fontStyle:'italic',color:T.color.accentWarm,letterSpacing:'-0.01em'}}>0{i+1}</div>
+                <p style={{fontSize:15,color:T.color.inkPrimary,lineHeight:1.6,fontFamily:T.font.sans,margin:0}}>{p}</p>
               </div>
             </FadeIn>
           ))}
@@ -108,72 +180,37 @@ function PainSection({ tweaks }) {
 
 // ── WHY DIETS FAIL ────────────────────────────────────────
 function WhyDietsSection({ tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
   return (
-    <section id="why" data-screen-label="Why Diets Fail" style={{background:'#F7F5F2',padding:'96px 24px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto',display:'grid',gridTemplateColumns:'1fr 1fr',gap:80,alignItems:'center'}}>
+    <section id="why" data-screen-label="Why Diets Fail" style={{background:T.color.bgPrimary,padding:'120px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto',display:'grid',gridTemplateColumns:'1fr 1fr',gap:96,alignItems:'center'}}>
         <FadeIn>
-          <div style={{borderRadius:20,overflow:'hidden',background:'#EDE8E0',padding:'48px 40px',display:'flex',alignItems:'center',justifyContent:'center',minHeight:380}}>
-            <svg viewBox="0 0 520 360" width="100%" style={{maxWidth:520,display:'block'}}>
-              {/* Background blobs */}
-              <ellipse cx="130" cy="130" rx="90" ry="90" fill="#F7F5F2" opacity="0.7"/>
-              <ellipse cx="390" cy="200" rx="80" ry="80" fill="#F7F5F2" opacity="0.7"/>
-              <ellipse cx="260" cy="290" rx="75" ry="75" fill="#F7F5F2" opacity="0.7"/>
-
-              {/* Curved arrows between nodes */}
-              {/* Диета → Срыв */}
-              <path d="M 205 100 Q 310 60 360 145" stroke="#C67A5A" strokeWidth="2" fill="none" strokeLinecap="round"/>
-              <polygon points="358,160 368,140 350,142" fill="#C67A5A"/>
-              <text x="300" y="80" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill="#C67A5A" opacity="0.9">тяга усиливается</text>
-
-              {/* Срыв → Вина */}
-              <path d="M 375 235 Q 360 310 300 300" stroke="#C67A5A" strokeWidth="2" fill="none" strokeLinecap="round"/>
-              <polygon points="288,302 302,294 300,310" fill="#C67A5A"/>
-              <text x="368" y="290" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill="#C67A5A" opacity="0.9">«я слабая»</text>
-
-              {/* Вина → Диета */}
-              <path d="M 200 295 Q 100 270 110 170 Q 110 120 145 110" stroke="#C67A5A" strokeWidth="2" fill="none" strokeLinecap="round"/>
-              <polygon points="143,97 152,112 136,110" fill="#C67A5A"/>
-              <text x="85" y="210" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill="#C67A5A" opacity="0.9" transform="rotate(-75,85,210)">«с понедельника»</text>
-
-              {/* Node: Диета */}
-              <circle cx="155" cy="115" r="65" fill="#243B33"/>
-              <text x="155" y="107" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="22" fontWeight="600" fill="#F7F5F2">Диета</text>
-              <text x="155" y="126" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill="rgba(247,245,242,0.6)">ограничения</text>
-              <text x="155" y="141" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill="rgba(247,245,242,0.6)">и запреты</text>
-
-              {/* Node: Срыв */}
-              <circle cx="390" cy="195" r="65" fill="#C67A5A"/>
-              <text x="390" y="187" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="22" fontWeight="600" fill="#fff">Срыв</text>
-              <text x="390" y="206" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill="rgba(255,255,255,0.75)">переедание</text>
-              <text x="390" y="221" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill="rgba(255,255,255,0.75)">и стресс</text>
-
-              {/* Node: Вина */}
-              <circle cx="250" cy="300" r="65" fill="#7A6255"/>
-              <text x="250" y="292" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="22" fontWeight="600" fill="#F7F5F2">Вина</text>
-              <text x="250" y="311" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill="rgba(247,245,242,0.65)">стыд и</text>
-              <text x="250" y="326" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill="rgba(247,245,242,0.65)">самонаказание</text>
-            </svg>
+          <div style={{aspectRatio:'1/1',overflow:'hidden',background:T.color.bgSecondary,position:'relative'}}>
+            <img src="uploads/photo_2026-04-25_16-30-02.jpg" alt="Цикл диет" style={{width:'100%',height:'100%',objectFit:'cover'}}/>
+            <div style={{position:'absolute',inset:0,background:'rgba(185,127,109,0.08)',mixBlendMode:'multiply',pointerEvents:'none'}}/>
           </div>
         </FadeIn>
         <FadeIn delay={0.1}>
-          <SectionLabel text="Правда о диетах" color={accent}/>
-          <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(28px,3vw,44px)',color:dark,lineHeight:1.2,marginBottom:24}}>
-            Почему диеты не работают в долгую
+          <SectionLabel text="Правда о диетах"/>
+          <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,2.5vw + 1rem,3rem)',fontWeight:400,color:T.color.inkPrimary,lineHeight:1.1,letterSpacing:'-0.015em',marginBottom:40}}>
+            Почему диеты не&nbsp;работают <span style={{fontStyle:'italic',fontWeight:300}}>в&nbsp;долгую</span>
           </h2>
           {[
             ['Они борются со следствием, а не причиной', 'Лишний вес — это сигнал тела, за которым стоят стресс, подавленные эмоции и нерешённые паттерны поведения.'],
             ['Ограничение запускает тягу', 'Чем жёстче запрет, тем сильнее срыв. Мозг воспринимает диету как угрозу выживанию.'],
             ['Тело держит вес как защиту', 'Жир — это буфер безопасности. Пока психика не почувствует себя в безопасности, тело сопротивляется похудению.'],
           ].map(([title, text], i) => (
-            <div key={i} style={{marginBottom:28,paddingLeft:20,borderLeft:`3px solid ${accent}`}}>
-              <div style={{fontFamily:"'Inter',sans-serif",fontWeight:600,color:dark,fontSize:16,marginBottom:6}}>{title}</div>
-              <div style={{fontSize:15,color:'#5A4E49',lineHeight:1.65,fontFamily:"'Inter',sans-serif"}}>{text}</div>
+            <div key={i} style={{marginBottom:32,paddingTop:24,borderTop:i===0?`1px solid ${T.color.hairline}`:'none'}}>
+              <div style={{display:'flex',gap:24}}>
+                <div style={{fontFamily:T.font.serif,fontSize:20,fontWeight:300,fontStyle:'italic',color:T.color.accentWarm,minWidth:32}}>0{i+1}</div>
+                <div>
+                  <div style={{fontFamily:T.font.serif,fontWeight:500,color:T.color.inkPrimary,fontSize:20,marginBottom:8,letterSpacing:'-0.005em'}}>{title}</div>
+                  <div style={{fontSize:15,color:T.color.inkSecondary,lineHeight:1.65,fontFamily:T.font.sans}}>{text}</div>
+                </div>
+              </div>
             </div>
           ))}
-          <p style={{fontSize:15,color:'#7A706A',fontFamily:"'Inter',sans-serif",fontStyle:'italic',marginTop:8}}>
-            Именно поэтому наш подход — это не ещё одна диета. Это работа с телом и психикой как единым целым.
+          <p style={{fontSize:17,color:T.color.inkSecondary,fontFamily:T.font.serif,fontStyle:'italic',marginTop:32,paddingTop:32,borderTop:`1px solid ${T.color.hairline}`,maxWidth:480,lineHeight:1.5}}>
+            Именно поэтому наш подход — это&nbsp;не&nbsp;ещё одна диета. Это&nbsp;работа с&nbsp;телом и&nbsp;психикой как единым целым.
           </p>
         </FadeIn>
       </div>
@@ -181,129 +218,342 @@ function WhyDietsSection({ tweaks }) {
   );
 }
 
-// ── METHOD / SOLUTION ────────────────────────────────────
-function MethodSection({ onQuiz, tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
-
+// ── METHOD — 3 PILLARS (was 4: retreats demoted) ─────────────
+function MethodSection({ onQuiz, onBookClass, tweaks }) {
   const pillars = [
     {
-      num:'01', title:'Мягкие тренировки', sub:'Новый формат',
-      text:'Без хардкора и прыжков — только бережная, точечная работа с телом 45 минут. Силовые, растяжка, МФР и дыхание. Результат виден уже после первого занятия.',
+      num:'01',
+      title:'Джампинг-фитнес',
+      sub:'Только офлайн',
+      formats:['Офлайн'],
+      lead:'Высокоинтенсивные тренировки на батутах. Сжигают до 1000 ккал за&nbsp;занятие, убирают объёмы и&nbsp;целлюлит — ощущаются как игра, а&nbsp;не&nbsp;истязание.',
+      bullets:null,
+      tagline:'Новая группа в&nbsp;ТЦ Шиша · ул.&nbsp;Строителей 10А',
+      tag:'Альметьевск',
+      badge:'Новая группа',
+      media:<video src="uploads/video_2026-04-25_16-01-39.mp4" autoPlay muted loop playsInline style={{width:'100%',aspectRatio:'4/5',objectFit:'cover',display:'block'}}/>,
+      ctaLabel:'Записаться в&nbsp;группу',
+      ctaTarget:'#location',
+    },
+    {
+      num:'02',
+      title:'Мягкие тренировки',
+      sub:'Онлайн + офлайн',
+      formats:['Онлайн','Офлайн'],
+      lead:'Без надрыва и&nbsp;прыжков. Бережная, точечная работа с&nbsp;телом.',
+      bullets:['Силовые упражнения','Растяжка','Упражнения с&nbsp;резинками','Работа с&nbsp;мячом','Дыхание'],
+      tagline:'Видимый результат за&nbsp;2&nbsp;недели регулярных тренировок.',
       tag:'Старт 4 мая',
-      badge: 'Новинка',
-      media: <img src="uploads/soft-training.jpg" alt="Мягкие тренировки — резинка-эспандер" style={{width:'100%',aspectRatio:'4/3',objectFit:'cover',objectPosition:'center top',borderRadius:12,display:'block'}}/>
+      badge:'Новый формат',
+      media:<img src="uploads/soft-training.jpg" alt="Мягкие тренировки — резинка-эспандер" style={{width:'100%',aspectRatio:'4/5',objectFit:'cover',objectPosition:'center top',display:'block'}}/>,
+      ctaLabel:'Записаться на&nbsp;старт',
+      ctaTarget:'#schedule',
     },
     {
-      num:'02', title:'Джампинг-фитнес', sub:'Для тела',
-      text:'Высокоинтенсивные тренировки на батутах сжигают до 1000 ккал за занятие, убирают объёмы и целлюлит — и при этом ощущаются как игра, а не истязание.',
-      tag:'Тело + энергия',
-      badge: null,
-      media: <video src="uploads/video_2026-04-25_16-01-39.mp4" autoPlay muted loop playsInline style={{width:'100%',aspectRatio:'4/3',objectFit:'cover',borderRadius:12,display:'block'}}/>
-    },
-    {
-      num:'03', title:'Кундалини-йога', sub:'Для психики',
-      text:'Дыхательные практики, мантры и медитации снимают хроническое напряжение, перепрограммируют реакции на стресс и убирают тягу к заеданию.',
-      tag:'Нервная система',
-      badge: 'Новинка',
-      media: <video src="uploads/video_2026-04-29_15-12-29.mp4" autoPlay muted loop playsInline style={{width:'100%',aspectRatio:'4/3',objectFit:'cover',borderRadius:12,display:'block'}}/>
-    },
-    {
-      num:'04', title:'Ретриты', sub:'Для трансформации',
-      text:'Выезды в особые места — выход за рамки привычного. Глубинная работа, перезагрузка, новый уровень отношений с собой и телом. Ближайший — на Хайнане.',
-      tag:'Глубина',
-      badge: null,
-      media: <video src="uploads/video_2026-04-25_16-01-32.mp4" autoPlay muted loop playsInline style={{width:'100%',aspectRatio:'4/3',objectFit:'cover',borderRadius:12,display:'block'}}/>
+      num:'03',
+      title:'Кундалини-йога',
+      sub:'Онлайн + офлайн',
+      formats:['Онлайн','Офлайн'],
+      lead:'Дыхательные практики, мантры и&nbsp;медитации. Снимают напряжение, перепрограммируют реакции на&nbsp;стресс, убирают тягу к&nbsp;заеданию.',
+      bullets:null,
+      tagline:'Утренние группы 6:00 — Альметьевск офлайн или онлайн.',
+      tag:'Старт 5 мая · 6:00',
+      badge:null,
+      media:<video src="uploads/video_2026-04-29_15-12-29.mp4" autoPlay muted loop playsInline style={{width:'100%',aspectRatio:'4/5',objectFit:'cover',display:'block'}}/>,
+      ctaLabel:'Записаться на&nbsp;старт',
+      ctaTarget:'#schedule',
     },
   ];
 
+  function scrollTo(id) {
+    const el = document.querySelector(id);
+    if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({ top: y, behavior: 'smooth' }); }
+  }
+
   return (
-    <section id="method" data-screen-label="Method" style={{background:dark,padding:'96px 24px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto'}}>
+    <section id="method" data-screen-label="Method" style={{background:T.color.bgDeep,padding:'140px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto'}}>
         <FadeIn>
-          <SectionLabel text="Наша система" color={accent}/>
-          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',flexWrap:'wrap',gap:24,marginBottom:56}}>
-            <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(28px,3.5vw,48px)',color:'#F7F5F2',lineHeight:1.2,maxWidth:500}}>
-              Четыре формата одной системы трансформации
+          <SectionLabel text="Программа" light/>
+          <div style={{display:'grid',gridTemplateColumns:'1.2fr 1fr',gap:80,marginBottom:80,alignItems:'end'}}>
+            <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2.25rem,3.5vw + 1rem,4.25rem)',fontWeight:400,color:'#F7F5F2',lineHeight:1.04,letterSpacing:'-0.02em'}}>
+              Три направления для тела, психики <span style={{fontStyle:'italic',fontWeight:300,color:T.color.accentWarm}}>и образа жизни.</span>
             </h2>
-            <p style={{fontSize:15,color:'rgba(247,245,242,0.65)',fontFamily:"'Inter',sans-serif",maxWidth:320,lineHeight:1.65}}>
-              Каждый элемент работает самостоятельно. Вместе они создают устойчивый результат.
+            <p style={{fontSize:17,color:'rgba(247,245,242,0.65)',fontFamily:T.font.sans,lineHeight:1.6,maxWidth:380}}>
+              Джампинг&nbsp;— энергия и&nbsp;кардио офлайн. Мягкие тренировки и&nbsp;кундалини-йога&nbsp;— глубина и&nbsp;восстановление, онлайн или офлайн.
             </p>
           </div>
         </FadeIn>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:20,alignItems:'stretch'}}>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:32,alignItems:'stretch'}}>
           {pillars.map((p,i)=>(
-            <FadeIn key={i} delay={i*0.1}>
-              <div style={{background:'rgba(247,245,242,0.06)',border:p.badge?`1px solid rgba(198,122,90,0.5)`:'1px solid rgba(247,245,242,0.12)',borderRadius:20,padding:'32px',display:'flex',flexDirection:'column',gap:20,position:'relative',height:'100%',boxSizing:'border-box'}}>
-                {p.badge && <div style={{position:'absolute',top:16,right:16,background:'#C67A5A',color:'#fff',borderRadius:9999,padding:'4px 12px',fontSize:11,fontWeight:700,fontFamily:"'Inter',sans-serif",letterSpacing:'0.05em'}}>{p.badge}</div>}
-                <div style={{borderRadius:12,overflow:'hidden'}}>{p.media}</div>
-                <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                  <span style={{fontSize:12,fontWeight:700,letterSpacing:'0.1em',color:'rgba(247,245,242,0.4)',fontFamily:"'Inter',sans-serif"}}>{p.num}</span>
-                  <span style={{fontSize:12,background:'rgba(198,122,90,0.2)',color:accent,borderRadius:9999,padding:'4px 12px',fontFamily:"'Inter',sans-serif",fontWeight:500}}>{p.tag}</span>
+            <FadeIn key={i} delay={i*0.12}>
+              <div style={{display:'flex',flexDirection:'column',gap:24,height:'100%'}}>
+                <div style={{position:'relative',overflow:'hidden'}}>
+                  {p.media}
+                  {p.badge && <div style={{position:'absolute',top:16,left:16,background:T.color.accentDeep,color:'#F7F5F2',padding:'6px 14px',fontSize:10,fontWeight:600,fontFamily:T.font.sans,letterSpacing:'0.16em',textTransform:'uppercase'}}>{p.badge}</div>}
                 </div>
-                <div>
-                  <div style={{fontSize:12,color:'rgba(247,245,242,0.5)',fontFamily:"'Inter',sans-serif",marginBottom:4}}>{p.sub}</div>
-                  <h3 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:26,color:'#F7F5F2',marginBottom:12}}>{p.title}</h3>
-                  <p style={{fontSize:15,color:'rgba(247,245,242,0.72)',lineHeight:1.65,fontFamily:"'Inter',sans-serif"}}>{p.text}</p>
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',paddingTop:8}}>
+                  <div style={{fontFamily:T.font.serif,fontSize:32,fontWeight:300,fontStyle:'italic',color:'rgba(247,245,242,0.5)',lineHeight:1}}>{p.num}</div>
+                  <div style={{display:'flex',gap:8}}>
+                    {p.formats.map(f=>(
+                      <span key={f} style={{fontSize:10,fontWeight:600,letterSpacing:'0.16em',textTransform:'uppercase',color: f==='Офлайн' ? T.color.accentWarm : 'rgba(247,245,242,0.6)',fontFamily:T.font.sans,padding:'4px 10px',border:`1px solid ${f==='Офлайн' ? T.color.accentWarm : 'rgba(247,245,242,0.25)'}`}}>{f}</span>
+                    ))}
+                  </div>
                 </div>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:11,fontWeight:600,letterSpacing:'0.18em',textTransform:'uppercase',color:'rgba(247,245,242,0.45)',fontFamily:T.font.sans,marginBottom:8}}>{p.tag}</div>
+                  <h3 style={{fontFamily:T.font.serif,fontSize:32,fontWeight:400,color:'#F7F5F2',lineHeight:1.05,letterSpacing:'-0.015em',marginBottom:16}}>{p.title}</h3>
+                  <p style={{fontSize:15,color:'rgba(247,245,242,0.72)',lineHeight:1.65,fontFamily:T.font.sans,marginBottom:p.bullets?20:16}} dangerouslySetInnerHTML={{__html:p.lead}}/>
+                  {p.bullets && (
+                    <ul style={{listStyle:'none',padding:0,margin:'0 0 20px 0',display:'flex',flexDirection:'column',gap:10}}>
+                      {p.bullets.map((b,j)=>(
+                        <li key={j} style={{display:'flex',gap:12,alignItems:'baseline',fontSize:14,color:'rgba(247,245,242,0.85)',fontFamily:T.font.sans}}>
+                          <span style={{width:6,height:1,background:T.color.accentWarm,flexShrink:0,position:'relative',top:-4}}/>
+                          <span dangerouslySetInnerHTML={{__html:b}}/>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {p.tagline && (
+                    <p style={{fontSize:14,fontFamily:T.font.serif,fontStyle:'italic',color:T.color.accentWarm,lineHeight:1.5}} dangerouslySetInnerHTML={{__html:p.tagline}}/>
+                  )}
+                </div>
+                <button onClick={()=>scrollTo(p.ctaTarget)} style={{background:'transparent',color:'#F7F5F2',border:`1px solid rgba(247,245,242,0.3)`,padding:'14px 20px',fontSize:13,fontWeight:500,letterSpacing:'0.08em',textTransform:'uppercase',cursor:'pointer',fontFamily:T.font.sans,textAlign:'center',transition:'all 0.25s'}} dangerouslySetInnerHTML={{__html:p.ctaLabel + ' →'}}/>
               </div>
             </FadeIn>
           ))}
         </div>
-        <FadeIn delay={0.3}>
-          <div style={{textAlign:'center',marginTop:56}}>
-            <button onClick={onQuiz} style={{background:accent,color:'#fff',border:'none',borderRadius:9999,padding:'16px 40px',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif",boxShadow:`0 8px 40px ${accent}55`}}>
-              Подобрать мой формат →
-            </button>
-          </div>
-        </FadeIn>
       </div>
     </section>
   );
 }
 
-// ── ABOUT AUTHOR ─────────────────────────────────────────
-function AboutSection({ tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
+// ── SCHEDULE — NEW: 3 cards (Soft, Yoga, Jumping) ───────────
+function ScheduleSection({ tweaks }) {
+  const slots = [
+    {
+      kind:'Старт 4 мая',
+      kindColor:T.color.accentDeep,
+      title:'Мягкие тренировки',
+      schedule:'Понедельник + Среда',
+      time:'Время уточняется',
+      format:'Онлайн',
+      detail:'Силовые · Растяжка · Резинки · Мяч · Дыхание',
+      promise:'Видимый результат — 2 недели',
+      tg:'Запись на мягкие тренировки с 4 мая (Пн+Ср)',
+    },
+    {
+      kind:'Старт 5 мая',
+      kindColor:'#8A7AB0',
+      title:'Кундалини-йога',
+      schedule:'Вторник + Четверг',
+      time:'6:00 утра',
+      format:'Онлайн',
+      detail:'Дыхание · Мантры · Медитации',
+      promise:'Энергия и снятие напряжения',
+      tg:'Запись на кундалини-йогу с 5 мая (Вт+Чт, 6:00)',
+    },
+    {
+      kind:'Набор открыт',
+      kindColor:T.color.accentWarm,
+      title:'Джампинг-фитнес',
+      schedule:'ТЦ Шиша · Строителей 10А',
+      time:'Расписание уточняется',
+      format:'Только офлайн',
+      detail:'InFitness, Альметьевск · Места ограничены',
+      promise:'1000 ккал за тренировку',
+      tg:'Запись в новую группу джампинга (ТЦ Шиша, Строителей 10А, InFitness)',
+    },
+  ];
+
+  function tgLink(text) {
+    return `https://t.me/lenapav_lova?text=${encodeURIComponent(text)}`;
+  }
+
   return (
-    <section id="about" data-screen-label="About Author" style={{background:'#F7F5F2',padding:'96px 24px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto',display:'grid',gridTemplateColumns:'1fr 1fr',gap:64,alignItems:'center'}}>
+    <section id="schedule" data-screen-label="Schedule" style={{background:T.color.bgPrimary,padding:'140px 24px',borderTop:`1px solid ${T.color.hairline}`}}>
+      <div style={{maxWidth:1280,margin:'0 auto'}}>
         <FadeIn>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16}}>
-            <div style={{borderRadius:20,overflow:'hidden',aspectRatio:'3/4'}}>
-              <img src="uploads/photo_2026-04-25_16-01-53.jpg" alt="Диплом психолога" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'top'}}/>
-            </div>
-            <div style={{borderRadius:20,overflow:'hidden',aspectRatio:'3/4',marginTop:32}}>
-              <img src="uploads/photo_2026-04-25_16-02-04.jpg" alt="Ретрит" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center'}}/>
-            </div>
+          <SectionLabel text="Ближайшие старты"/>
+          <div style={{display:'grid',gridTemplateColumns:'1.2fr 1fr',gap:80,marginBottom:80,alignItems:'end'}}>
+            <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,3vw + 1rem,3.5rem)',fontWeight:400,color:T.color.inkPrimary,lineHeight:1.05,letterSpacing:'-0.02em'}}>
+              Старты <span style={{fontStyle:'italic',color:T.color.accentDeep}}>4 и 5 мая</span>.<br/>
+              Места ограничены.
+            </h2>
+            <p style={{fontSize:17,color:T.color.inkSecondary,fontFamily:T.font.sans,lineHeight:1.6,maxWidth:420}}>
+              Запись напрямую в&nbsp;Telegram — без анкет и&nbsp;форм. Мы&nbsp;сами свяжемся в&nbsp;течение часа.
+            </p>
           </div>
         </FadeIn>
-        <FadeIn delay={0.12}>
-          <SectionLabel text="Об авторе" color={accent}/>
-          <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(28px,3vw,44px)',color:dark,lineHeight:1.2,marginBottom:24}}>
-            Я прошла этот путь сама — и знаю, как сопровождать тебя
+        <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:0,borderTop:`1px solid ${T.color.hairline}`,borderLeft:`1px solid ${T.color.hairline}`}}>
+          {slots.map((s,i)=>(
+            <FadeIn key={i} delay={i*0.1}>
+              <div style={{padding:'48px 36px 40px',borderRight:`1px solid ${T.color.hairline}`,borderBottom:`1px solid ${T.color.hairline}`,height:'100%',boxSizing:'border-box',display:'flex',flexDirection:'column',gap:24}}>
+                <div style={{fontSize:10,fontWeight:700,letterSpacing:'0.22em',textTransform:'uppercase',color:s.kindColor,fontFamily:T.font.sans}}>{s.kind}</div>
+                <h3 style={{fontFamily:T.font.serif,fontSize:36,fontWeight:400,color:T.color.inkPrimary,lineHeight:1.05,letterSpacing:'-0.015em'}}>{s.title}</h3>
+                <div style={{display:'flex',flexDirection:'column',gap:14,paddingTop:8,borderTop:`1px solid ${T.color.hairline}`}}>
+                  <div style={{display:'grid',gridTemplateColumns:'88px 1fr',gap:16,fontSize:14,fontFamily:T.font.sans}}>
+                    <span style={{color:T.color.inkMuted,fontSize:11,fontWeight:600,letterSpacing:'0.16em',textTransform:'uppercase',paddingTop:2}}>Дни</span>
+                    <span style={{color:T.color.inkPrimary}}>{s.schedule}</span>
+                  </div>
+                  <div style={{display:'grid',gridTemplateColumns:'88px 1fr',gap:16,fontSize:14,fontFamily:T.font.sans}}>
+                    <span style={{color:T.color.inkMuted,fontSize:11,fontWeight:600,letterSpacing:'0.16em',textTransform:'uppercase',paddingTop:2}}>Время</span>
+                    <span style={{color:T.color.inkPrimary}}>{s.time}</span>
+                  </div>
+                  <div style={{display:'grid',gridTemplateColumns:'88px 1fr',gap:16,fontSize:14,fontFamily:T.font.sans}}>
+                    <span style={{color:T.color.inkMuted,fontSize:11,fontWeight:600,letterSpacing:'0.16em',textTransform:'uppercase',paddingTop:2}}>Формат</span>
+                    <span style={{color:T.color.inkPrimary,fontWeight:600}}>{s.format}</span>
+                  </div>
+                </div>
+                <p style={{fontSize:13,color:T.color.inkSecondary,fontFamily:T.font.sans,lineHeight:1.6,paddingTop:8,marginTop:'auto'}}>{s.detail}</p>
+                <p style={{fontSize:14,fontFamily:T.font.serif,fontStyle:'italic',color:T.color.accentWarm}}>{s.promise}</p>
+                <a href={tgLink(s.tg)} target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',background:T.color.accentDeep,color:'#F7F5F2',padding:'16px 24px',fontSize:13,fontWeight:600,letterSpacing:'0.12em',textTransform:'uppercase',fontFamily:T.font.sans,textDecoration:'none',transition:'background 0.25s'}}>
+                  Записаться →
+                </a>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── LOCATION SECTION — full block with Yandex Maps ───────────
+function LocationSection({ tweaks }) {
+  const [mapVisible, setMapVisible] = React.useState(false);
+  const ref = React.useRef();
+  React.useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setMapVisible(true); obs.disconnect(); } }, { threshold: 0.1 });
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
+
+  const tgLink = `https://t.me/lenapav_lova?text=${encodeURIComponent('Запись в новую группу джампинга (ТЦ Шиша, ул. Строителей 10А, InFitness)')}`;
+
+  return (
+    <section id="location" ref={ref} data-screen-label="Location" style={{background:T.color.bgSecondary,padding:'140px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto'}}>
+        <FadeIn>
+          <SectionLabel text="Новая локация"/>
+          <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,3vw + 1rem,3.75rem)',fontWeight:400,color:T.color.inkPrimary,lineHeight:1.05,letterSpacing:'-0.02em',marginBottom:64,maxWidth:880}}>
+            Открываем новую группу джампинга в&nbsp;<span style={{fontStyle:'italic',color:T.color.accentDeep}}>ТЦ&nbsp;«Шиша»</span>.
           </h2>
-          <p style={{fontSize:16,color:'#5A4E49',lineHeight:1.75,fontFamily:"'Inter',sans-serif",marginBottom:24}}>
-            Я — основательница AlterEgo Way. Фитнес-тренер, специалист по кундалини-йоге и дипломированный психолог. Годы практики и живой путь собственной трансформации легли в основу нашего подхода.
-          </p>
-          <p style={{fontSize:16,color:'#5A4E49',lineHeight:1.75,fontFamily:"'Inter',sans-serif",marginBottom:32}}>
-            Я не верю в жёсткие диеты и изматывающие тренировки. Я верю в то, что тело меняется, когда женщина чувствует себя в безопасности — и начинает слышать себя.
-          </p>
-          <div style={{display:'flex',flexDirection:'column',gap:12}}>
-            {[
-              'Дипломированный психолог (Институт современной психологии)',
-              'Тренер по джампинг-фитнесу · 1000+ занятий',
-              'Преподаватель кундалини-йоги',
-              'Организатор женских ретритов на Хайнане и других локациях',
-            ].map((c,i)=>(
-              <div key={i} style={{display:'flex',gap:12,alignItems:'flex-start',fontSize:15,color:'#4A4240',fontFamily:"'Inter',sans-serif"}}>
-                <span style={{width:20,height:20,borderRadius:'50%',background:`${accent}18`,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,marginTop:1,color:accent,fontSize:11,fontWeight:700}}>✓</span>
-                {c}
+        </FadeIn>
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:80,alignItems:'start'}}>
+          <FadeIn>
+            <div style={{display:'flex',flexDirection:'column',gap:0}}>
+              {[
+                ['Город','Альметьевск, Татарстан'],
+                ['Адрес','ул. Строителей, 10А'],
+                ['ТЦ','«Шиша»'],
+                ['Фитнес-клуб','InFitness'],
+                ['Формат','Только офлайн · группа'],
+                ['Места','Ограниченное количество'],
+              ].map(([k,v],i)=>(
+                <div key={i} style={{display:'grid',gridTemplateColumns:'140px 1fr',gap:24,padding:'20px 0',borderTop:i===0?`1px solid ${T.color.hairline}`:'none',borderBottom:`1px solid ${T.color.hairline}`}}>
+                  <span style={{fontSize:11,fontWeight:600,letterSpacing:'0.18em',textTransform:'uppercase',color:T.color.inkMuted,fontFamily:T.font.sans,paddingTop:4}}>{k}</span>
+                  <span style={{fontFamily:T.font.serif,fontSize:22,fontWeight:400,color:T.color.inkPrimary,letterSpacing:'-0.005em'}}>{v}</span>
+                </div>
+              ))}
+            </div>
+            <p style={{fontSize:17,fontFamily:T.font.serif,fontStyle:'italic',color:T.color.inkSecondary,lineHeight:1.5,marginTop:32,maxWidth:480}}>
+              Группа собирается прямо&nbsp;сейчас. Мы&nbsp;берём небольшое количество участниц, чтобы тренер видел каждую и&nbsp;корректировал технику.
+            </p>
+            <div style={{marginTop:40}}>
+              <PrimaryCTA href={tgLink} target="_blank">Забронировать место →</PrimaryCTA>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div style={{aspectRatio:'4/5',background:T.color.bgPrimary,overflow:'hidden',position:'relative'}}>
+              {mapVisible ? (
+                <iframe
+                  src="https://yandex.ru/map-widget/v1/?ll=52.297501%2C54.901330&mode=search&sctx=ZAAAAAgBEAAaKAoSCQAAAACAekkAEQAAAACAekkAEhIJAAAAAAAA8D8RAAAAAAAA8D8iBgABAgMEBQYoCjAAOL%2BhppjJlf6ABEAAQAFIAVgAYABoAHAAegCCAQDqAQDyAQD9AQAAAAD%2BAQCCAgxBbGRwbWNuJjBQHIICEDEwQYICDoCcINKBxIBfdKEKigIAkgIA&text=ТЦ%20Шиша%20Альметьевск%20Строителей%2010А&z=15"
+                  width="100%"
+                  height="100%"
+                  frameBorder="0"
+                  allowFullScreen=""
+                  loading="lazy"
+                  style={{border:0,display:'block'}}
+                  title="ТЦ Шиша — InFitness, ул. Строителей 10А, Альметьевск"
+                />
+              ) : (
+                <div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',color:T.color.inkMuted,fontFamily:T.font.sans,fontSize:13}}>
+                  Загрузка карты…
+                </div>
+              )}
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── ABOUT — 10 лет hero metric ─────────────────────────
+function AboutSection({ tweaks }) {
+  const stats = [
+    {n:'10', l:'лет студии в&nbsp;Альметьевске'},
+    {n:'сотни', l:'клиенток прошли через нас'},
+    {n:'возвращаются', l:'большинство — на&nbsp;новые направления'},
+    {n:'3', l:'направления тренировок'},
+  ];
+  return (
+    <section id="about" data-screen-label="About Author" style={{background:T.color.bgPrimary,padding:'140px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto'}}>
+        <FadeIn>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:80,marginBottom:80,alignItems:'end'}}>
+            <div>
+              <SectionLabel text="Опыт основателя · 10 лет"/>
+              <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,3vw + 1rem,3.75rem)',fontWeight:400,color:T.color.inkPrimary,lineHeight:1.05,letterSpacing:'-0.02em'}}>
+                10&nbsp;лет в&nbsp;Альметьевске. <span style={{fontStyle:'italic',color:T.color.accentWarm}}>Сотни клиенток.</span><br/>Большинство&nbsp;— возвращаются.
+              </h2>
+            </div>
+            <p style={{fontSize:18,color:T.color.inkSecondary,fontFamily:T.font.sans,lineHeight:1.65,maxWidth:480}}>
+              Я&nbsp;— основательница AlterEgo Way. Студия работает в&nbsp;Альметьевске уже&nbsp;десять лет. За&nbsp;это время через нас прошли сотни женщин, и&nbsp;большинство возвращаются — на&nbsp;новые направления, ретриты, индивидуальную работу.
+            </p>
+          </div>
+        </FadeIn>
+        <FadeIn delay={0.1}>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:0,borderTop:`1px solid ${T.color.hairline}`,marginBottom:96}}>
+            {stats.map((s,i)=>(
+              <div key={i} style={{padding:'40px 28px',borderRight:i<stats.length-1?`1px solid ${T.color.hairline}`:'none',borderBottom:`1px solid ${T.color.hairline}`}}>
+                <div style={{fontFamily:T.font.serif,fontSize:'clamp(2.5rem,4vw + 1rem,4.5rem)',fontWeight:300,color:T.color.inkPrimary,lineHeight:0.95,letterSpacing:'-0.03em',marginBottom:16}} dangerouslySetInnerHTML={{__html:s.n}}/>
+                <div style={{fontSize:13,color:T.color.inkSecondary,fontFamily:T.font.sans,lineHeight:1.5}} dangerouslySetInnerHTML={{__html:s.l}}/>
               </div>
             ))}
           </div>
         </FadeIn>
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:80,alignItems:'center'}}>
+          <FadeIn>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16}}>
+              <div style={{aspectRatio:'3/4',overflow:'hidden',background:T.color.bgSecondary}}>
+                <img src="uploads/photo_2026-04-25_16-01-53.jpg" alt="Диплом психолога" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'top'}}/>
+              </div>
+              <div style={{aspectRatio:'3/4',overflow:'hidden',background:T.color.bgSecondary,marginTop:48}}>
+                <img src="uploads/photo_2026-04-25_16-02-04.jpg" alt="Тренировка" style={{width:'100%',height:'100%',objectFit:'cover'}}/>
+              </div>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.12}>
+            <p style={{fontSize:'clamp(1.0625rem,0.4vw + 1rem,1.25rem)',fontFamily:T.font.serif,fontStyle:'italic',color:T.color.inkPrimary,lineHeight:1.5,marginBottom:32,letterSpacing:'-0.005em'}}>
+              «Я&nbsp;не&nbsp;верю в&nbsp;жёсткие диеты и&nbsp;изматывающие тренировки. Я&nbsp;верю в&nbsp;то, что работает: системную, бережную работу с&nbsp;телом и&nbsp;нервной системой.»
+            </p>
+            <div style={{display:'flex',flexDirection:'column',gap:0,borderTop:`1px solid ${T.color.hairline}`}}>
+              {[
+                'Студия в Альметьевске, 10 лет работы',
+                'Тренер по джампинг-фитнесу',
+                'Преподаватель кундалини-йоги',
+                'Дипломированный психолог · Институт современной психологии',
+              ].map((c,i)=>(
+                <div key={i} style={{padding:'18px 0',borderBottom:`1px solid ${T.color.hairline}`,display:'flex',gap:24,alignItems:'baseline'}}>
+                  <span style={{fontFamily:T.font.serif,fontSize:14,color:T.color.accentWarm,fontStyle:'italic',minWidth:24}}>0{i+1}</span>
+                  <span style={{fontSize:15,color:T.color.inkPrimary,fontFamily:T.font.sans}}>{c}</span>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        </div>
       </div>
     </section>
   );
@@ -311,222 +561,176 @@ function AboutSection({ tweaks }) {
 
 // ── RESULTS ──────────────────────────────────────────────
 function ResultsSection({ tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
   const stats = [
-    { num:'1000+', label:'женщин прошли через наше пространство' },
-    { num:'−10 кг', label:'максимальный результат за 3 месяца' },
-    { num:'9 из 10', label:'остаются после первого пробного занятия' },
-    { num:'3 года', label:'практика и живые результаты' },
+    { num:'10 лет', label:'студия в&nbsp;Альметьевске' },
+    { num:'сотни', label:'женщин прошли через наше пространство' },
+    { num:'9 из 10', label:'остаются после первого пробного' },
+    { num:'8 нед', label:'до видимого результата' },
   ];
   const cases = [
     {
-      name:'Результат клиентки', result:'−15 кг · трансформация',
-      text:'«Я не верила, что это возможно без жёстких диет. Тело изменилось, но главное — я наконец-то полюбила себя.»',
-      imgSrc:'uploads/photo_2026-04-25_16-30-06.jpg', contain: true
-    },
-    {
-      name:'Результат клиентки', result:'Уходит целлюлит · меняется силуэт',
+      result:'Силуэт · уход целлюлита',
       text:'«Не верила, что тело может измениться так быстро. Уже через месяц увидела разницу в зеркале.»',
-      imgSrc:'uploads/photo_2026-04-25_16-55-25.jpg', contain: true
+      imgSrc:'uploads/photo_2026-04-25_16-55-25.jpg',
     },
     {
-      name:'Результат клиентки', result:'Лицо · овал · лёгкость',
-      text:'«Ушли отёки, подтянулось лицо, появилась энергия — и это без диет, просто тренировки и работа с собой.»',
-      imgSrc:'uploads/photo_2026-04-25_16-55-22.jpg', contain: true
+      result:'Овал лица · лёгкость',
+      text:'«Ушли отёки, подтянулось лицо, появилась энергия — без диет, просто тренировки и работа с собой.»',
+      imgSrc:'uploads/photo_2026-04-25_16-55-22.jpg',
+    },
+    {
+      result:'Возврат к себе',
+      text:'«Я не верила, что это возможно без жёстких диет. Тело изменилось, но главное — я наконец-то полюбила себя.»',
+      imgSrc:'uploads/photo_2026-04-25_16-30-06.jpg',
     },
   ];
   return (
-    <section id="results" data-screen-label="Results" style={{background:'#EDE8E0',padding:'96px 24px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto'}}>
+    <section id="results" data-screen-label="Results" style={{background:T.color.bgSecondary,padding:'140px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto'}}>
         <FadeIn>
-          <SectionLabel text="Результаты" color={accent}/>
-          <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(28px,3.5vw,48px)',color:dark,marginBottom:56,maxWidth:540,lineHeight:1.2}}>
-            Реальные истории реальных женщин
+          <SectionLabel text="Результаты"/>
+          <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,3vw + 1rem,3.5rem)',fontWeight:400,color:T.color.inkPrimary,marginBottom:64,maxWidth:680,lineHeight:1.05,letterSpacing:'-0.02em'}}>
+            Реальные истории <span style={{fontStyle:'italic'}}>реальных женщин.</span>
           </h2>
         </FadeIn>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:20,marginBottom:56}}>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:0,marginBottom:80,borderTop:`1px solid ${T.color.hairline}`,borderLeft:`1px solid ${T.color.hairline}`}}>
           {stats.map((s,i)=>(
-            <FadeIn key={i} delay={i*0.08}>
-              <div style={{background:'#F7F5F2',borderRadius:16,padding:'28px 24px',textAlign:'center'}}>
-                <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:40,fontWeight:600,color:dark,lineHeight:1}}>{s.num}</div>
-                <div style={{fontSize:14,color:'#7A706A',marginTop:8,lineHeight:1.5,fontFamily:"'Inter',sans-serif"}}>{s.label}</div>
+            <FadeIn key={i} delay={i*0.06}>
+              <div style={{padding:'36px 28px',borderRight:`1px solid ${T.color.hairline}`,borderBottom:`1px solid ${T.color.hairline}`}}>
+                <div style={{fontFamily:T.font.serif,fontSize:'clamp(2.25rem,3vw + 1rem,3.5rem)',fontWeight:300,color:T.color.inkPrimary,lineHeight:1,letterSpacing:'-0.02em'}} dangerouslySetInnerHTML={{__html:s.num}}/>
+                <div style={{fontSize:13,color:T.color.inkSecondary,marginTop:16,lineHeight:1.5,fontFamily:T.font.sans}} dangerouslySetInnerHTML={{__html:s.label}}/>
               </div>
             </FadeIn>
           ))}
         </div>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(300px,1fr))',gap:24}}>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:32}}>
           {cases.map((c,i)=>(
             <FadeIn key={i} delay={i*0.1}>
-              <div style={{background:'#F7F5F2',borderRadius:20,overflow:'hidden'}}>
-                <div style={{aspectRatio:'1/1',overflow:'hidden',background:'#EDE8E0',display:'flex',alignItems:'center',justifyContent:'center'}}>
-                  {c.imgSrc
-                    ? <img src={c.imgSrc} alt={c.name} style={{width:'100%',height:'100%',objectFit: c.contain ? 'contain' : 'cover',display:'block'}}/>
-                    : <div style={{textAlign:'center',padding:24}}>
-                        <div style={{fontSize:32,marginBottom:8}}>📸</div>
-                        <div style={{fontSize:13,color:'#9A8E88',fontFamily:"'Inter',sans-serif",lineHeight:1.5}}>Фото до/после<br/>скоро появится</div>
-                      </div>
-                  }
+              <div>
+                <div style={{aspectRatio:'4/5',overflow:'hidden',background:T.color.bgPrimary,marginBottom:24,position:'relative'}}>
+                  <img src={c.imgSrc} alt={c.result} style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+                  <div style={{position:'absolute',inset:0,background:'rgba(185,127,109,0.06)',mixBlendMode:'multiply',pointerEvents:'none'}}/>
                 </div>
-                <div style={{padding:'24px'}}>
-                  <div style={{display:'inline-block',background:`${accent}18`,color:accent,borderRadius:9999,padding:'4px 14px',fontSize:13,fontWeight:600,fontFamily:"'Inter',sans-serif",marginBottom:12}}>{c.result}</div>
-                  <div style={{fontFamily:"'Inter',sans-serif",fontWeight:600,color:dark,marginBottom:8}}>{c.name}</div>
-                  <p style={{fontSize:14,color:'#5A4E49',lineHeight:1.65,fontStyle:'italic',fontFamily:"'Inter',sans-serif"}}>{c.text}</p>
-                </div>
+                <div style={{fontSize:11,fontWeight:600,letterSpacing:'0.18em',textTransform:'uppercase',color:T.color.accentWarm,fontFamily:T.font.sans,marginBottom:12}}>{c.result}</div>
+                <p style={{fontSize:17,fontFamily:T.font.serif,fontStyle:'italic',fontWeight:300,color:T.color.inkPrimary,lineHeight:1.5,letterSpacing:'-0.005em'}}>{c.text}</p>
               </div>
             </FadeIn>
           ))}
         </div>
+        <p style={{fontSize:12,color:T.color.inkMuted,fontFamily:T.font.sans,marginTop:48,fontStyle:'italic',lineHeight:1.6}}>
+          AlterEgo Way не&nbsp;даёт медицинских гарантий и&nbsp;не&nbsp;заменяет консультацию врача. Тренировочные программы подбираются индивидуально с&nbsp;учётом вашего самочувствия.
+        </p>
       </div>
     </section>
   );
 }
 
-// ── TESTIMONIALS ─────────────────────────────────────────
+// ── TESTIMONIALS — editorial italic pull-quotes ───────────
 function TestimonialsSection({ tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
-
   const reviews = [
     {
       img: 'uploads/photo_2026-04-25_16-30-02.jpg',
-      name: "Семья Наумовых",
+      name: 'Семья Наумовых',
       src: 'ВКонтакте',
-      vertical: true,
-      quote: 'Второй месяц у меня нет жора сладкого, нет негативных всплесков... фигура точится, муж стал делать комплименты чаще. Джампинг — это безумно эмоционально, драйвово, сумасшедше.'
+      quote: 'Второй месяц у меня нет жора сладкого, нет негативных всплесков… Фигура точится, муж стал делать комплименты чаще. Джампинг — это безумно эмоционально, драйвово, сумасшедше.'
     },
     {
       img: 'uploads/photo_2026-04-25_16-29-59.jpg',
       name: 'Диляра Талипова',
       src: 'ВКонтакте',
-      vertical: false,
       quote: 'Елена — тренер от Бога, ко всем находит подход и время. Результаты дают о себе знать. Занятия не однообразные, а каждый раз что-нибудь новенькое. Огромное спасибо за всё!'
     },
     {
       img: 'uploads/photo_2026-04-25_16-29-56.jpg',
       name: 'Камилла',
       src: 'WhatsApp',
-      vertical: true,
-      quote: 'Хожу с января. До этого весила 51, а сейчас 48–49. У меня практически перестали болеть ноги. Мне очень нравится к вам приходить 😊'
+      quote: 'Хожу с января. До этого весила 51, а сейчас 48–49. У меня практически перестали болеть ноги. Мне очень нравится к вам приходить.'
     },
     {
       img: 'uploads/photo_2026-04-25_16-32-15.jpg',
       name: 'Клиентка',
       src: 'WhatsApp',
-      vertical: false,
-      quote: 'А я после ваших тренировок забеременела 🙈 Скоро дочке 2 годика! Очень много кто не мог забеременеть — после джампинга получилось.'
+      quote: 'А я после ваших тренировок забеременела. Скоро дочке 2 годика! Очень много кто не мог забеременеть — после джампинга получилось.'
     },
     {
       img: 'uploads/photo_2026-04-25_16-38-06.jpg',
       name: 'Рината',
       src: 'ВКонтакте',
-      vertical: true,
-      quote: 'Твои тренировки заставили меня заново родиться, такая лёгкость стала... для меня уже джампинг — это как вторая семья. Влюбилась с самого первого раза 🤩'
+      quote: 'Твои тренировки заставили меня заново родиться, такая лёгкость стала… для меня уже джампинг — это как вторая семья. Влюбилась с самого первого раза.'
     },
     {
       img: 'uploads/photo_2026-04-25_16-38-18.jpg',
       name: 'Анжела Наумова',
       src: 'WhatsApp',
-      vertical: true,
-      quote: 'Джампинг — как опора. Место, где тебя точно ждут, куда можно прийти в любом виде и настроении. Никто не оценивает, каждая отпускает тут свои переживания. Тело работает — мысли в покое. 💙'
+      quote: 'Джампинг — как опора. Место, где тебя точно ждут, куда можно прийти в любом виде и настроении. Никто не оценивает, каждая отпускает тут свои переживания. Тело работает — мысли в покое.'
     },
   ];
 
-  // Messenger-style bubble
-  function ReviewCard({ r }) {
-    const initials = r.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    return (
-      <div style={{breakInside:'avoid',marginBottom:16,display:'inline-block',width:'100%'}}>
-        {/* Messenger header */}
-        <div style={{background:'#fff',borderRadius:'18px 18px 0 0',padding:'14px 18px 12px',display:'flex',alignItems:'center',gap:12,border:'1px solid #EDE8E0',borderBottom:'none'}}>
-          <div style={{width:40,height:40,borderRadius:'50%',background:`${accent}22`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,fontWeight:700,color:accent,fontFamily:"'Cormorant Garamond',serif",flexShrink:0}}>
-            {initials}
-          </div>
-          <div style={{flex:1,minWidth:0}}>
-            <div style={{fontFamily:"'Inter',sans-serif",fontWeight:600,color:dark,fontSize:14,lineHeight:1.2}}>{r.name}</div>
-            <div style={{fontSize:11,color:'#9A8E88',fontFamily:"'Inter',sans-serif",marginTop:3,display:'flex',alignItems:'center',gap:5}}>
-              <span style={{width:6,height:6,borderRadius:'50%',background:'#4CAF50',display:'inline-block'}}/>
-              {r.src}
-            </div>
-          </div>
-          <div style={{fontSize:11,color:'#D4A056',fontFamily:"'Inter',sans-serif",letterSpacing:'0.5px'}}>★★★★★</div>
-        </div>
-
-        {/* Quote bubble — без скриншота, только текст отзыва */}
-        <div style={{background:'#fff',border:'1px solid #EDE8E0',borderTop:'none',borderRadius:'0 0 18px 18px',padding:'4px 18px 18px'}}>
-          <div style={{background:'#F4F1EE',borderRadius:'4px 14px 14px 14px',padding:'14px 16px',position:'relative'}}>
-            <div style={{position:'absolute',top:0,left:-6,width:0,height:0,borderTop:'8px solid #F4F1EE',borderLeft:'8px solid transparent'}}/>
-            <p style={{fontSize:14,color:'#3A3230',lineHeight:1.65,fontFamily:"'Inter',sans-serif",margin:0}}>
-              {r.quote}
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <section id="reviews" data-screen-label="Testimonials" style={{background:'#F7F5F2',padding:'96px 24px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto'}}>
+    <section id="reviews" data-screen-label="Testimonials" style={{background:T.color.bgPrimary,padding:'140px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto'}}>
         <FadeIn>
-          <SectionLabel text="Отзывы" color={accent}/>
-          <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(28px,3.5vw,48px)',color:dark,marginBottom:48,maxWidth:480,lineHeight:1.2}}>
-            Что говорят женщины, которые уже изменились
+          <SectionLabel text="Отзывы"/>
+          <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,3vw + 1rem,3.5rem)',fontWeight:400,color:T.color.inkPrimary,marginBottom:64,maxWidth:680,lineHeight:1.05,letterSpacing:'-0.02em'}}>
+            Что говорят женщины, <span style={{fontStyle:'italic'}}>которые уже изменились.</span>
           </h2>
         </FadeIn>
-        <div style={{columns:'3 300px',columnGap:20}}>
+        <div style={{columns:'3 320px',columnGap:32}}>
           {reviews.map((r,i)=>(
             <FadeIn key={i} delay={i*0.07}>
-              <ReviewCard r={r}/>
-            </FadeIn>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ── HOW IT WORKS ─────────────────────────────────────────
-function HowItWorksSection({ onQuiz, tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
-  const steps = [
-    { n:1, title:'Проходите тест', text:'7 вопросов — определяем ваш тип питания, главные блоки и подходящий формат.' },
-    { n:2, title:'Пробное занятие', text:'Джампинг или йога — почувствуете формат без обязательств. 500 ₽.' },
-    { n:3, title:'Получаете план', text:'Какие практики, сколько раз в неделю, онлайн или оффлайн — под вас.' },
-    { n:4, title:'Поддержка в чате', text:'Куратор на связи, мягкая коррекция привычек, ответы на вопросы.' },
-    { n:5, title:'Фиксируете результат', text:'Вес уходит, тело меняется, отношения с едой и собой становятся другими.' },
-  ];
-  return (
-    <section id="steps" data-screen-label="How It Works" style={{background:'#EDE8E0',padding:'96px 24px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto'}}>
-        <FadeIn>
-          <SectionLabel text="Как это работает" color={accent}/>
-          <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(28px,3.5vw,48px)',color:dark,marginBottom:56,maxWidth:480,lineHeight:1.2}}>
-            Пять шагов к результату
-          </h2>
-        </FadeIn>
-        <div style={{display:'flex',flexDirection:'column',gap:0}}>
-          {steps.map((s,i)=>(
-            <FadeIn key={i} delay={i*0.08}>
-              <div style={{display:'grid',gridTemplateColumns:'64px 1fr',gap:24,paddingBottom:32,position:'relative'}}>
-                {i < steps.length-1 && <div style={{position:'absolute',left:31,top:64,width:2,bottom:0,background:'#D4C5B0'}}/>}
-                <div style={{width:64,height:64,borderRadius:'50%',background:i===0?accent:'#F7F5F2',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:600,color:i===0?'#fff':dark,border:`2px solid ${i===0?accent:'#D4C5B0'}`,position:'relative',zIndex:1,flexShrink:0}}>
-                  {s.n}
-                </div>
-                <div style={{paddingTop:12}}>
-                  <h3 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,color:dark,marginBottom:6}}>{s.title}</h3>
-                  <p style={{fontSize:15,color:'#5A4E49',lineHeight:1.65,fontFamily:"'Inter',sans-serif"}}>{s.text}</p>
+              <div style={{breakInside:'avoid',marginBottom:32,paddingBottom:32,borderBottom:`1px solid ${T.color.hairline}`}}>
+                <p style={{fontFamily:T.font.serif,fontSize:'clamp(1.0625rem,0.6vw + 1rem,1.375rem)',fontStyle:'italic',fontWeight:300,color:T.color.inkPrimary,lineHeight:1.45,letterSpacing:'-0.005em',marginBottom:24}}>
+                  «{r.quote}»
+                </p>
+                <div style={{display:'flex',alignItems:'center',gap:14}}>
+                  <div style={{width:44,height:44,overflow:'hidden',background:T.color.bgSecondary,flexShrink:0}}>
+                    <img src={r.img} alt={r.name} style={{width:'100%',height:'100%',objectFit:'cover'}}/>
+                  </div>
+                  <div>
+                    <div style={{fontFamily:T.font.sans,fontWeight:600,color:T.color.inkPrimary,fontSize:14,letterSpacing:'-0.005em'}}>{r.name}</div>
+                    <div style={{fontSize:11,color:T.color.inkMuted,fontFamily:T.font.sans,letterSpacing:'0.12em',textTransform:'uppercase',marginTop:2}}>{r.src}</div>
+                  </div>
                 </div>
               </div>
             </FadeIn>
           ))}
         </div>
-        <FadeIn delay={0.4}>
-          <div style={{marginTop:24}}>
-            <button onClick={onQuiz} style={{background:accent,color:'#fff',border:'none',borderRadius:9999,padding:'16px 36px',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif"}}>
-              Начать с теста →
-            </button>
+      </div>
+    </section>
+  );
+}
+
+// ── HOW IT WORKS — collapsed to 3 steps ───────────────────
+function HowItWorksSection({ onQuiz, onBookClass, tweaks }) {
+  const steps = [
+    { n:'01', title:'Выбираете направление', text:'Джампинг офлайн в&nbsp;Альметьевске, мягкие тренировки или кундалини-йога — онлайн или офлайн. Можно начать с&nbsp;одного, добавить остальные позже.' },
+    { n:'02', title:'Записываетесь', text:'Прямо в&nbsp;Telegram — без анкет и&nbsp;форм. Если не&nbsp;уверены, что&nbsp;выбрать — пройдите 7-вопросный тест, мы&nbsp;подберём формат.' },
+    { n:'03', title:'Тренируетесь регулярно', text:'2&nbsp;раза в&nbsp;неделю достаточно для видимого результата. Куратор на&nbsp;связи в&nbsp;чате, мягкая коррекция привычек, ответы на&nbsp;вопросы.' },
+  ];
+  return (
+    <section id="steps" data-screen-label="How It Works" style={{background:T.color.bgSecondary,padding:'140px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto'}}>
+        <FadeIn>
+          <SectionLabel text="Как это работает"/>
+          <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,3vw + 1rem,3.5rem)',fontWeight:400,color:T.color.inkPrimary,marginBottom:64,maxWidth:680,lineHeight:1.05,letterSpacing:'-0.02em'}}>
+            Три шага <span style={{fontStyle:'italic'}}>к результату.</span>
+          </h2>
+        </FadeIn>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:0,borderTop:`1px solid ${T.color.hairline}`}}>
+          {steps.map((s,i)=>(
+            <FadeIn key={i} delay={i*0.1}>
+              <div style={{padding:'48px 32px 40px',borderRight:i<steps.length-1?`1px solid ${T.color.hairline}`:'none',borderBottom:`1px solid ${T.color.hairline}`,height:'100%',boxSizing:'border-box'}}>
+                <div style={{fontFamily:T.font.serif,fontSize:'clamp(3rem,5vw + 1rem,5rem)',fontWeight:300,fontStyle:'italic',color:T.color.accentWarm,lineHeight:1,letterSpacing:'-0.03em',marginBottom:32}}>{s.n}</div>
+                <h3 style={{fontFamily:T.font.serif,fontSize:28,fontWeight:400,color:T.color.inkPrimary,marginBottom:16,letterSpacing:'-0.01em'}}>{s.title}</h3>
+                <p style={{fontSize:15,color:T.color.inkSecondary,lineHeight:1.65,fontFamily:T.font.sans}} dangerouslySetInnerHTML={{__html:s.text}}/>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+        <FadeIn delay={0.3}>
+          <div style={{display:'flex',gap:24,marginTop:64,flexWrap:'wrap',alignItems:'center'}}>
+            <PrimaryCTA onClick={onBookClass}>Записаться напрямую →</PrimaryCTA>
+            <SecondaryCTA onClick={onQuiz}>Не уверены? Пройдите тест</SecondaryCTA>
           </div>
         </FadeIn>
       </div>
@@ -534,19 +738,18 @@ function HowItWorksSection({ onQuiz, tweaks }) {
   );
 }
 
-// ── PRICING ──────────────────────────────────────────────
-function PricingSection({ onQuiz, tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
+// ── PRICING — 3 plans, retreats DEMOTED to archive teaser ─
+function PricingSection({ onQuiz, onBookClass, tweaks }) {
   const plans = [
     {
       name:'Старт',
-      tag:'Для новичков',
+      tag:'Знакомство',
       price:'от 500 ₽',
       period:'пробное занятие',
       highlight:false,
-      features:['Пробная тренировка джампинг или йога','Знакомство с форматом','Консультация после занятия','Подбор программы','Доступ в чат поддержки на 3 дня'],
-      cta:'Записаться на пробную'
+      features:['Пробная тренировка: джампинг, мягкая или йога','Знакомство с&nbsp;форматом','Консультация после занятия','Подбор программы','Чат-поддержка на&nbsp;3 дня'],
+      cta:'Записаться на&nbsp;пробную',
+      onClick:'book',
     },
     {
       name:'Трансформация',
@@ -554,53 +757,64 @@ function PricingSection({ onQuiz, tweaks }) {
       price:'от 4 500 ₽',
       period:'в месяц',
       highlight:true,
-      features:['Неограниченный джампинг или йога','Онлайн-практики и медитации','Куратор в личном чате','Работа с привычками питания','Еженедельный разбор прогресса','Чат поддержки с сообществом'],
-      cta:'Выбрать программу'
+      features:['Доступ ко&nbsp;всем 3&nbsp;направлениям','Джампинг офлайн (Альметьевск)','Мягкие тренировки и&nbsp;йога — онлайн или офлайн','Куратор в&nbsp;личном чате','Работа с&nbsp;привычками питания','Еженедельный разбор прогресса'],
+      cta:'Выбрать программу',
+      onClick:'book',
     },
     {
-      name:'Ретрит Хайнань',
-      tag:'Глубинная работа',
-      price:'по запросу',
-      period:'выездная программа',
+      name:'Архив ретритов',
+      tag:'Прошлые сессии',
+      price:'смотреть',
+      period:'будущие даты — TBD',
       highlight:false,
-      features:['5-дневная программа на Хайнане','Кундалини-йога и медитации каждый день','Телесные практики и работа с психикой','Питание по принципам осознанности','Малая группа (до 12 участниц)','Пожизненный доступ в закрытый клуб'],
-      cta:'Забронировать место'
+      features:['Хайнань — прошедшая программа','Альметьевск-выезды (сезонно)','Камчатка 2024','Подписка на&nbsp;анонсы новых дат','Фото и&nbsp;видео в&nbsp;закрытом канале'],
+      cta:'Подписаться на&nbsp;анонсы',
+      onClick:'tg-archive',
     },
   ];
+
+  function handleCTA(plan) {
+    if (plan.onClick === 'book') return onBookClass();
+    if (plan.onClick === 'tg-archive') {
+      window.open(`https://t.me/lenapav_lova?text=${encodeURIComponent('Подписаться на анонсы будущих ретритов')}`, '_blank');
+    }
+  }
+
   return (
-    <section id="pricing" data-screen-label="Pricing" style={{background:'#F7F5F2',padding:'96px 24px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto'}}>
+    <section id="pricing" data-screen-label="Pricing" style={{background:T.color.bgPrimary,padding:'140px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto'}}>
         <FadeIn>
-          <SectionLabel text="Форматы и тарифы" color={accent}/>
-          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',flexWrap:'wrap',gap:24,marginBottom:48}}>
-            <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(28px,3.5vw,48px)',color:dark,lineHeight:1.2,maxWidth:440}}>
-              Выберите свой путь к трансформации
+          <SectionLabel text="Форматы и тарифы"/>
+          <div style={{display:'grid',gridTemplateColumns:'1.2fr 1fr',gap:80,alignItems:'end',marginBottom:64}}>
+            <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,3vw + 1rem,3.5rem)',fontWeight:400,color:T.color.inkPrimary,lineHeight:1.05,letterSpacing:'-0.02em'}}>
+              Выберите свой <span style={{fontStyle:'italic'}}>путь.</span>
             </h2>
-            <p style={{fontSize:14,color:'#9A8E88',fontFamily:"'Inter',sans-serif",maxWidth:300}}>Ближайший набор в группу с 1 мая · Осталось 8 мест</p>
+            <p style={{fontSize:15,color:T.color.inkSecondary,fontFamily:T.font.sans,maxWidth:380,lineHeight:1.6}}>
+              Ближайшие наборы: <strong style={{color:T.color.inkPrimary}}>4 мая</strong> (мягкие тренировки) и&nbsp;<strong style={{color:T.color.inkPrimary}}>5 мая</strong> (йога). Джампинг офлайн в&nbsp;ТЦ Шиша — набор открыт.
+            </p>
           </div>
         </FadeIn>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:24,alignItems:'stretch'}}>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:0,borderTop:`1px solid ${T.color.hairline}`,borderLeft:`1px solid ${T.color.hairline}`}}>
           {plans.map((p,i)=>(
             <FadeIn key={i} delay={i*0.1}>
-              <div style={{borderRadius:20,padding:'36px',display:'flex',flexDirection:'column',gap:24,border:p.highlight?`2px solid ${accent}`:'1.5px solid #E3D6C7',background:p.highlight?dark:'#fff',height:'100%',boxSizing:'border-box',position:'relative',overflow:'hidden'}}>
-                {p.highlight && <div style={{position:'absolute',top:20,right:20,background:accent,color:'#fff',borderRadius:9999,padding:'4px 14px',fontSize:12,fontWeight:700,fontFamily:"'Inter',sans-serif",letterSpacing:'0.05em'}}>{p.tag}</div>}
-                {!p.highlight && <div style={{display:'inline-block',background:'#EDE8E0',color:'#7A706A',borderRadius:9999,padding:'4px 14px',fontSize:12,fontFamily:"'Inter',sans-serif",alignSelf:'flex-start'}}>{p.tag}</div>}
-                <div>
-                  <h3 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,color:p.highlight?'#F7F5F2':dark,marginBottom:4}}>{p.name}</h3>
-                  <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:36,fontWeight:600,color:p.highlight?accent:dark}}>{p.price}</div>
-                  <div style={{fontSize:13,color:p.highlight?'rgba(247,245,242,0.5)':'#9A8E88',fontFamily:"'Inter',sans-serif"}}>{p.period}</div>
+              <div style={{padding:'48px 36px 40px',display:'flex',flexDirection:'column',gap:24,borderRight:`1px solid ${T.color.hairline}`,borderBottom:`1px solid ${T.color.hairline}`,background: p.highlight ? T.color.bgDeep : 'transparent',height:'100%',boxSizing:'border-box',position:'relative'}}>
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:16}}>
+                  <div style={{fontSize:11,fontWeight:600,letterSpacing:'0.18em',textTransform:'uppercase',color: p.highlight ? T.color.accentWarm : T.color.inkSecondary,fontFamily:T.font.sans}}>{p.tag}</div>
                 </div>
-                <ul style={{listStyle:'none',padding:0,margin:0,display:'flex',flexDirection:'column',gap:10,flex:1}}>
+                <div>
+                  <h3 style={{fontFamily:T.font.serif,fontSize:36,fontWeight:400,color: p.highlight ? '#F7F5F2' : T.color.inkPrimary,marginBottom:8,letterSpacing:'-0.015em'}}>{p.name}</h3>
+                  <div style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,2.5vw + 1rem,3rem)',fontWeight:300,color: p.highlight ? T.color.accentWarm : T.color.inkPrimary,lineHeight:1,letterSpacing:'-0.02em'}}>{p.price}</div>
+                  <div style={{fontSize:12,fontWeight:500,letterSpacing:'0.12em',textTransform:'uppercase',color: p.highlight ? 'rgba(247,245,242,0.5)' : T.color.inkMuted,fontFamily:T.font.sans,marginTop:8}}>{p.period}</div>
+                </div>
+                <ul style={{listStyle:'none',padding:0,margin:0,display:'flex',flexDirection:'column',gap:12,flex:1,paddingTop:16,borderTop:`1px solid ${p.highlight ? T.color.hairlineLight : T.color.hairline}`}}>
                   {p.features.map((f,j)=>(
-                    <li key={j} style={{display:'flex',gap:10,alignItems:'flex-start',fontSize:14,color:p.highlight?'rgba(247,245,242,0.8)':'#5A4E49',fontFamily:"'Inter',sans-serif",lineHeight:1.5}}>
-                      <span style={{width:16,height:16,borderRadius:'50%',background:p.highlight?`${accent}33`:'#EDE8E0',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,marginTop:1,color:accent,fontSize:10}}>✓</span>
-                      {f}
+                    <li key={j} style={{display:'flex',gap:16,alignItems:'baseline',fontSize:14,color: p.highlight ? 'rgba(247,245,242,0.78)' : T.color.inkPrimary,fontFamily:T.font.sans,lineHeight:1.55}}>
+                      <span style={{width:8,height:1,background: p.highlight ? T.color.accentWarm : T.color.accentDeep,flexShrink:0,position:'relative',top:-4}}/>
+                      <span dangerouslySetInnerHTML={{__html:f}}/>
                     </li>
                   ))}
                 </ul>
-                <button onClick={onQuiz} style={{background:p.highlight?accent:'transparent',color:p.highlight?'#fff':dark,border:`1.5px solid ${p.highlight?accent:dark}`,borderRadius:9999,padding:'14px',fontSize:15,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif",width:'100%'}}>
-                  {p.cta} →
-                </button>
+                <button onClick={()=>handleCTA(p)} style={{background: p.highlight ? T.color.accentDeep : 'transparent',color: p.highlight ? '#F7F5F2' : T.color.inkPrimary,border: p.highlight ? 'none' : `1px solid ${T.color.inkPrimary}`,padding:'16px 24px',fontSize:13,fontWeight:600,letterSpacing:'0.12em',textTransform:'uppercase',cursor:'pointer',fontFamily:T.font.sans,width:'100%'}} dangerouslySetInnerHTML={{__html:p.cta + ' →'}}/>
               </div>
             </FadeIn>
           ))}
@@ -612,36 +826,35 @@ function PricingSection({ onQuiz, tweaks }) {
 
 // ── FAQ ───────────────────────────────────────────────────
 function FAQSection({ tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
   const [open, setOpen] = React.useState(null);
   const faqs = [
-    ['Я никогда не занималась спортом. Подойдёт ли мне джампинг?', 'Да! Джампинг адаптируется под любой уровень подготовки. Тренер покажет модификации. Большинство наших клиенток начинали с нуля.'],
-    ['Мне стыдно за своё тело. Как у вас принято?', 'У нас закрытое женское пространство без осуждения. Все — разные, и это сила. Мы специально создаём безопасную атмосферу с первого занятия.'],
-    ['Я не из Альметьевска. Как мне участвовать?', 'Онлайн-формат доступен для всей России: живые эфиры, записи, куратор в чате и онлайн-практики кундалини-йоги.'],
-    ['Что если результата не будет?', 'У нас нет «гарантий кг», но у нас есть поддерживающая система, куратор и коррекция плана под вас. Результат есть у 9 из 10 женщин, которые проходят полный месяц.'],
-    ['Нет времени — максимум 2–3 раза в неделю.', 'Этого достаточно для начала. Мы строим программу под ваш ритм жизни, а не наоборот.'],
-    ['Чем это отличается от обычного фитнес-клуба или марафона?', 'Фитнес-клуб даёт тренировки, марафон — мотивацию на срок. Мы работаем с психологией питания и тела, и это даёт устойчивый результат, а не временный.'],
+    ['Я никогда не занималась спортом. Подойдёт ли мне джампинг?', 'Да. Джампинг адаптируется под любой уровень. Тренер покажет модификации. Большинство наших клиенток начинали с&nbsp;нуля.'],
+    ['Что такое мягкие тренировки?', 'Бережный формат без прыжков и&nbsp;кардио-надрыва. Пять элементов: силовые, растяжка, упражнения с&nbsp;резинками, мяч и&nbsp;дыхание. Регулярные занятия 2&nbsp;недели — видимый результат. Доступно онлайн и&nbsp;офлайн.'],
+    ['Где проходит джампинг?', 'Только офлайн в&nbsp;Альметьевске. Открываем новую группу в&nbsp;ТЦ&nbsp;Шиша, ул.&nbsp;Строителей 10А, фитнес-клуб InFitness. Места ограничены — записывайтесь.'],
+    ['Я не из Альметьевска. Как мне участвовать?', 'Онлайн-формат доступен для всей России: мягкие тренировки и&nbsp;кундалини-йога — живые эфиры, записи в&nbsp;закрытой группе, куратор в&nbsp;чате.'],
+    ['Мне стыдно за своё тело. Как у вас принято?', 'Закрытое женское пространство без осуждения. Все&nbsp;— разные, и&nbsp;это сила. Безопасная атмосфера с&nbsp;первого занятия.'],
+    ['Нет времени — максимум 2–3 раза в неделю.', 'Этого достаточно для начала. Программа строится под ваш ритм жизни, а&nbsp;не&nbsp;наоборот.'],
+    ['Чем это отличается от обычного фитнес-клуба?', 'Фитнес-клуб даёт тренировки, марафон — мотивацию на&nbsp;срок. Мы&nbsp;работаем с&nbsp;психологией питания и&nbsp;тела&nbsp;— это даёт устойчивый результат, а&nbsp;не&nbsp;временный.'],
   ];
   return (
-    <section id="faq" data-screen-label="FAQ" style={{background:'#EDE8E0',padding:'96px 24px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto',display:'grid',gridTemplateColumns:'1fr 1fr',gap:80,alignItems:'start'}}>
+    <section id="faq" data-screen-label="FAQ" style={{background:T.color.bgSecondary,padding:'140px 24px'}}>
+      <div style={{maxWidth:1280,margin:'0 auto',display:'grid',gridTemplateColumns:'0.9fr 1.1fr',gap:96,alignItems:'start'}}>
         <FadeIn>
-          <SectionLabel text="FAQ" color={accent}/>
-          <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(28px,3.5vw,48px)',color:dark,lineHeight:1.2,marginBottom:24}}>
-            Ответы на частые вопросы
+          <SectionLabel text="FAQ"/>
+          <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2rem,3vw + 1rem,3.5rem)',fontWeight:400,color:T.color.inkPrimary,lineHeight:1.05,letterSpacing:'-0.02em',marginBottom:32}}>
+            Ответы на&nbsp;<span style={{fontStyle:'italic'}}>частые вопросы.</span>
           </h2>
-          <p style={{fontSize:16,color:'#5A4E49',lineHeight:1.7,fontFamily:"'Inter',sans-serif"}}>Если не нашли ответ — напишите нам в Telegram, ответим в течение часа.</p>
+          <p style={{fontSize:16,color:T.color.inkSecondary,lineHeight:1.65,fontFamily:T.font.sans,maxWidth:380}}>Если не&nbsp;нашли ответ — напишите в&nbsp;Telegram, ответим в&nbsp;течение часа.</p>
         </FadeIn>
-        <div style={{display:'flex',flexDirection:'column',gap:4}}>
+        <div style={{display:'flex',flexDirection:'column',borderTop:`1px solid ${T.color.hairline}`}}>
           {faqs.map(([q,a],i)=>(
-            <FadeIn key={i} delay={i*0.05}>
-              <div style={{background:'#F7F5F2',borderRadius:12,overflow:'hidden',border:'1px solid #E3D6C7'}}>
-                <button onClick={()=>setOpen(open===i?null:i)} style={{width:'100%',textAlign:'left',background:'none',border:'none',padding:'20px 24px',cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center',gap:16}}>
-                  <span style={{fontFamily:"'Inter',sans-serif",fontWeight:600,color:dark,fontSize:15,lineHeight:1.4}}>{q}</span>
-                  <span style={{fontSize:18,color:accent,flexShrink:0,transform:open===i?'rotate(45deg)':'none',transition:'transform 0.25s'}}>{open===i?'×':'+'}</span>
+            <FadeIn key={i} delay={i*0.04}>
+              <div style={{borderBottom:`1px solid ${T.color.hairline}`}}>
+                <button className="faq-btn" onClick={()=>setOpen(open===i?null:i)} style={{width:'100%',textAlign:'left',background:'none',border:'none',padding:'24px 0',cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center',gap:24}}>
+                  <span style={{fontFamily:T.font.serif,fontWeight:400,color:T.color.inkPrimary,fontSize:'clamp(1.0625rem,0.6vw + 1rem,1.375rem)',lineHeight:1.3,letterSpacing:'-0.005em'}}>{q}</span>
+                  <span style={{fontSize:18,fontFamily:T.font.serif,fontWeight:300,color:T.color.accentWarm,flexShrink:0,transform:open===i?'rotate(45deg)':'none',transition:'transform 0.3s cubic-bezier(0.16,1,0.3,1)',display:'inline-flex',alignItems:'center',justifyContent:'center',width:32,height:32}}>+</span>
                 </button>
-                {open===i && <div style={{padding:'0 24px 20px',fontSize:15,color:'#5A4E49',lineHeight:1.7,fontFamily:"'Inter',sans-serif"}}>{a}</div>}
+                {open===i && <div style={{padding:'0 0 28px',fontSize:16,color:T.color.inkSecondary,lineHeight:1.7,fontFamily:T.font.sans,maxWidth:560}} dangerouslySetInnerHTML={{__html:a}}/>}
               </div>
             </FadeIn>
           ))}
@@ -652,29 +865,25 @@ function FAQSection({ tweaks }) {
 }
 
 // ── FINAL CTA ────────────────────────────────────────────
-function FinalCTASection({ onQuiz, tweaks }) {
-  const dark = tweaks?.darkColor || '#243B33';
-  const accent = tweaks?.accentColor || '#C67A5A';
+function FinalCTASection({ onQuiz, onBookClass, tweaks }) {
   return (
-    <section id="cta" data-screen-label="Final CTA" style={{background:dark,padding:'96px 24px',textAlign:'center'}}>
-      <div style={{maxWidth:700,margin:'0 auto'}}>
+    <section id="cta" data-screen-label="Final CTA" style={{background:T.color.bgDeep,padding:'140px 24px',textAlign:'center'}}>
+      <div style={{maxWidth:880,margin:'0 auto'}}>
         <FadeIn>
-          <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:'clamp(32px,4vw,56px)',color:'#F7F5F2',lineHeight:1.2,marginBottom:24}}>
-            Ближайший набор — с 1 мая.<br/>Осталось <span style={{color:accent}}>8 мест.</span>
-          </div>
-          <p style={{fontSize:17,color:'rgba(247,245,242,0.7)',lineHeight:1.7,fontFamily:"'Inter',sans-serif",marginBottom:40}}>
-            Пройдите короткий тест — получите персональный план и рекомендацию формата. Бесплатно, 3 минуты.
+          <SectionLabel text="Сделайте первый шаг" light/>
+          <h2 style={{fontFamily:T.font.serif,fontSize:'clamp(2.25rem,4vw + 1rem,5rem)',fontWeight:400,color:'#F7F5F2',lineHeight:1.0,marginBottom:32,letterSpacing:'-0.02em'}}>
+            Старты <span style={{fontStyle:'italic',color:T.color.accentWarm}}>4 и 5 мая.</span><br/>
+            Джампинг — <span style={{fontStyle:'italic',color:T.color.accentWarm}}>набор в&nbsp;ТЦ&nbsp;Шиша.</span>
+          </h2>
+          <p style={{fontSize:18,color:'rgba(247,245,242,0.65)',lineHeight:1.6,fontFamily:T.font.sans,marginBottom:48,maxWidth:560,margin:'0 auto 48px'}}>
+            Запишитесь напрямую на&nbsp;ближайший набор или пройдите короткий тест — мы&nbsp;подберём формат под&nbsp;вас.
           </p>
-          <div style={{display:'flex',flexWrap:'wrap',gap:16,justifyContent:'center'}}>
-            <button onClick={onQuiz} style={{background:accent,color:'#fff',border:'none',borderRadius:9999,padding:'18px 44px',fontSize:16,fontWeight:600,cursor:'pointer',fontFamily:"'Inter',sans-serif",boxShadow:`0 8px 40px ${accent}66`}}>
-              Пройти тест и получить план
-            </button>
-            <a href="https://t.me/lenapav_lova" target="_blank" rel="noopener noreferrer" style={{background:'transparent',color:'#F7F5F2',border:'1.5px solid rgba(247,245,242,0.3)',borderRadius:9999,padding:'17px 32px',fontSize:16,fontWeight:500,cursor:'pointer',fontFamily:"'Inter',sans-serif",textDecoration:'none',display:'inline-flex',alignItems:'center'}}>
-              Написать в Telegram →
-            </a>
+          <div style={{display:'flex',flexWrap:'wrap',gap:24,justifyContent:'center',alignItems:'center'}}>
+            <PrimaryCTA onClick={onBookClass}>Записаться на&nbsp;ближайший набор →</PrimaryCTA>
+            <SecondaryCTA onClick={onQuiz} light>Пройти тест и&nbsp;получить план</SecondaryCTA>
           </div>
-          <p style={{marginTop:24,fontSize:13,color:'rgba(247,245,242,0.4)',fontFamily:"'Inter',sans-serif"}}>
-            1000+ женщин уже прошли трансформацию · Альметьевск + онлайн
+          <p style={{marginTop:48,fontSize:13,color:'rgba(247,245,242,0.4)',fontFamily:T.font.sans,letterSpacing:'0.04em'}}>
+            10 лет в&nbsp;Альметьевске · 3 направления · онлайн для всей России
           </p>
         </FadeIn>
       </div>
@@ -683,7 +892,7 @@ function FinalCTASection({ onQuiz, tweaks }) {
 }
 
 Object.assign(window, {
-  HeroSection, PainSection, WhyDietsSection, MethodSection,
-  AboutSection, ResultsSection, TestimonialsSection, HowItWorksSection,
-  PricingSection, FAQSection, FinalCTASection
+  HeroSection, NewLocationBanner, PainSection, WhyDietsSection, MethodSection,
+  ScheduleSection, LocationSection, AboutSection, ResultsSection, TestimonialsSection,
+  HowItWorksSection, PricingSection, FAQSection, FinalCTASection
 });

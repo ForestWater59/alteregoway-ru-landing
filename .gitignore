@@ -12,3 +12,6 @@ Thumbs.db
 
 # Old versions and bundle copies — kept locally for reference, not deployed
 _archive/
+
+# Local AST graph (regenerate via `graphify update .`)
+graphify-out/

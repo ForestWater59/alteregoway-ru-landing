@@ -7,3 +7,4 @@ wrangler.jsonc
 .assetsignore
 *.md
 node_modules/
+graphify-out/

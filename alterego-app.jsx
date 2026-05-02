@@ -210,17 +210,11 @@ function App() {
   }, [tweaks.headingFont]);
 
   React.useEffect(() => {
-    // TweaksPanel is gated by ?dev=1 URL param OR postMessage from Claude design studio
+    // TweaksPanel gated ONLY by ?dev=1 URL param (postMessage handler removed for security:
+    // it accepted messages from ANY origin per security review 2026-05-02).
+    // To re-enable Claude Design Studio integration, restore handler with explicit origin allowlist.
     const params = new URLSearchParams(window.location.search);
     if (params.has('dev')) setTweaksVisible(true);
-
-    const msgHandler = (e) => {
-      if (e.data?.type === '__activate_edit_mode') setTweaksVisible(true);
-      if (e.data?.type === '__deactivate_edit_mode') setTweaksVisible(false);
-    };
-    window.addEventListener('message', msgHandler);
-    try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch (e) {}
-    return () => window.removeEventListener('message', msgHandler);
   }, []);
 
   const t = tweaks;
